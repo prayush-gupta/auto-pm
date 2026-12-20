@@ -1,0 +1,272 @@
+name: auto-pm-beta
+services:
+  postgres:
+    build:
+      context: .
+      dockerfile: infra/onboarding/database.Dockerfile
+    restart: unless-stopped
+    environment:
+      PGDATA: /var/lib/postgresql/data/pgdata
+      POSTGRES_DB: auto_pm_journey
+    volumes:
+      - database:/var/lib/postgresql/data
+      - installation:/installation
+      - installer-secrets:/installer
+      - outline-auth-config:/outline-auth
+    healthcheck:
+      test: [CMD-SHELL, 'test -f "$$PGDATA/.autopm-initialized" && pg_isready -h 127.0.0.1 -U postgres -d auto_pm_journey']
+      interval: 2s
+      retries: 60
+  web:
+    build:
+      context: ./workspace
+      args:
+        AUTO_PM_RELEASE_REVISION: "a7d1a6e53361f1d0f383b31b7509cf5d7ad6054353fd8271431bd2cb46fbf333"
+    restart: unless-stopped
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        until test -f /installation/.database-ready; do sleep 1; done
+        set -a
+        . /installation/runtime.env
+        set +a
+        export IAM_APPLICATION_DATABASE_URL="postgresql://autopm_application:$$APPS_DB_PASSWORD@postgres/auto_pm_journey"
+        export IAM_AGENT_DATABASE_URL="postgresql://autopm_worker:$$WORKER_DB_PASSWORD@postgres/auto_pm_journey"
+        export IAM_CONTROL_DATABASE_URL="postgresql://autopm_control:$$CONTROL_DB_PASSWORD@postgres/auto_pm_journey"
+        exec node /workspace/server.cjs
+    depends_on:
+      postgres:
+        condition: service_started
+      installer:
+        condition: service_started
+    ports:
+      - '127.0.0.1:${AUTO_PM_PORT:-8780}:8780'
+    environment:
+      IAM_AUTHENTICATION: native
+      IAM_PUBLIC_ORIGIN: 'http://127.0.0.1:${AUTO_PM_PORT:-8780}'
+      AUTO_PM_IAM_MODE: enforce
+      AUTO_PM_INSTALLATION_SETUP: '1'
+      AUTO_PM_API_KEYS_MASTER_KEY_FILE: /installation/api-keys-master-key
+      OLLAMA_URL: http://ollama:11434
+      N8N_URL: http://n8n:5678
+      OPENPROJECT_URL: http://openproject
+      OUTLINE_URL: http://outline:3000
+      RUNNER_URL: http://runner:8000
+      RAG_INDEXER_URL: http://indexer:8790
+      AUTO_PM_PROJECTS_ROOT: /projects
+      AUTO_PM_RAG_CORPUS: /corpus
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, node, -e, "require('node:http').get({host:'127.0.0.1',port:8780,path:'/api/setup/status',headers:{Host:new URL(process.env.IAM_PUBLIC_ORIGIN).host}},r=>{r.resume();process.exitCode=r.statusCode===200?0:1}).on('error',()=>process.exitCode=1)"]
+      interval: 3s
+      retries: 15
+    volumes:
+      - installation:/installation:ro
+      - projects:/projects
+      - corpus:/corpus
+    networks: [default, installer]
+  installer:
+    build:
+      context: .
+      dockerfile: infra/onboarding/installer.Dockerfile
+    restart: unless-stopped
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        until test -f /installation/.database-ready; do sleep 1; done
+        exec node /release/installer.cjs
+    depends_on:
+      postgres:
+        condition: service_started
+    environment:
+      INSTALLATION_COMPOSE_PROJECT: ${COMPOSE_PROJECT_NAME}
+      OIDC_ISSUER_URL: ${OUTLINE_OIDC_ISSUER_URL:-}
+      OIDC_CLIENT_ID: ${OUTLINE_OIDC_CLIENT_ID:-}
+      OIDC_CLIENT_SECRET: ${OUTLINE_OIDC_CLIENT_SECRET:-}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - installer-secrets:/installation:ro
+    networks: [installer]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, docker, info, --format, '{{.ServerVersion}}']
+      interval: 3s
+      retries: 10
+  ollama:
+    profiles: [tools]
+    image: ollama/ollama:0.40.21@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd
+    environment:
+      OLLAMA_NO_CLOUD: '1'
+    volumes:
+      - ollama:/root/.ollama
+  n8n:
+    profiles: [tools]
+    image: docker.n8n.io/n8nio/n8n:2.35.7@sha256:166d7e3ca384afdffe75394bf00046c299d84a4bf17b19b35d6cf7773af0a147
+    environment:
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:-}
+      N8N_SECURE_COOKIE: 'false'
+      N8N_DIAGNOSTICS_ENABLED: 'false'
+    ports: ['127.0.0.1:18783:5678']
+    volumes:
+      - n8n:/home/node/.n8n
+  openproject:
+    profiles: [tools]
+    image: openproject/openproject@sha256:2578c5c0035db87f9b24eb6a845e4f64299721c5459ee2db2abcfe8911208158
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        test -n "$$OPENPROJECT_SEED__ADMIN__USER__PASSWORD"
+        test -n "$$SECRET_KEY_BASE"
+        exec ./docker/prod/entrypoint.sh "$$@"
+      - --
+    command: [./docker/prod/supervisord]
+    environment:
+      SECRET_KEY_BASE: ${OPENPROJECT_SECRET:-}
+      OPENPROJECT_SEED__ADMIN__USER__PASSWORD: ${OPENPROJECT_ADMIN_PASSWORD:-}
+      OPENPROJECT_HTTPS: 'false'
+      OPENPROJECT_HOST__NAME: '127.0.0.1:18781'
+      OPENPROJECT_DEFAULT__LANGUAGE: en
+    ports: ['127.0.0.1:18781:80']
+    volumes:
+      - openproject-db:/var/openproject/pgdata
+      - openproject-assets:/var/openproject/assets
+  outline-db:
+    profiles: [tools]
+    image: postgres:16.16
+    environment:
+      POSTGRES_USER: outline
+      POSTGRES_DB: outline
+      POSTGRES_PASSWORD: ${OUTLINE_DB_PASSWORD:-}
+    volumes:
+      - outline-db:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, outline]
+      interval: 2s
+      retries: 30
+  outline-cache:
+    profiles: [tools]
+    image: redis:7.4.12@sha256:2e3eb11462c4e3759e6972678dd051d150ff54b1e60714b3c33b701260172a90
+    volumes:
+      - outline-cache:/data
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 2s
+      retries: 20
+  outline:
+    profiles: [tools]
+    image: outlinewiki/outline@sha256:4583bb244dbb4464d8a632c75044d3b2f9fe44382b6a4b84d97995f473b823e4
+    depends_on:
+      outline-db: {condition: service_healthy}
+      outline-cache: {condition: service_healthy}
+      outline-auth: {condition: service_started}
+    environment:
+      URL: http://127.0.0.1:18782
+      PORT: '3000'
+      FORCE_HTTPS: 'false'
+      SECRET_KEY: ${OUTLINE_SECRET_KEY:-}
+      UTILS_SECRET: ${OUTLINE_UTILS_SECRET:-}
+      DATABASE_URL: postgresql://outline:${OUTLINE_DB_PASSWORD:-}@outline-db:5432/outline
+      PGSSLMODE: disable
+      REDIS_URL: redis://outline-cache:6379
+      FILE_STORAGE: local
+      ENABLE_UPDATES: 'false'
+
+      OIDC_CLIENT_ID: outline
+      OIDC_CLIENT_SECRET: ${DEX_CLIENT_SECRET:-}
+      OIDC_AUTH_URI: http://127.0.0.1:18784/auth
+      OIDC_TOKEN_URI: http://outline-auth:5556/token
+      OIDC_USERINFO_URI: http://outline-auth:5556/userinfo
+      OIDC_DISPLAY_NAME: Local Auto-PM identity
+      OIDC_DISABLE_REDIRECT: 'true'
+    ports: ['127.0.0.1:18782:3000']
+    volumes:
+      - outline-storage:/var/lib/outline/data
+  outline-auth:
+    profiles: [tools]
+    image: ghcr.io/dexidp/dex@sha256:ac1aaa0d8326f2e24aa9583beb3c0cb9ea6d45ca8ff70bbdb5a00d12704fe2b6
+    command: [dex, serve, /configuration/dex.json]
+    user: '0:0'
+    volumes:
+      - outline-auth-config:/configuration:ro
+      - outline-auth:/data
+    ports: ['127.0.0.1:18784:5556']
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  ddgs:
+    profiles: [tools]
+    build:
+      context: ./workspace
+      dockerfile: Dockerfile.ddgs
+  degoog:
+    profiles: [tools]
+    ports: ['127.0.0.1:18785:4444']
+    environment:
+      DEGOOG_SETTINGS_PASSWORDS: ${DEGOOG_SETTINGS_PASSWORDS:-}
+    image: ghcr.io/degoog-org/degoog@sha256:c3a975a2c512300aae942b2d8713be643e457dabf2475adf187536a4a6c6b3dd
+    volumes:
+      - degoog:/app/data
+  indexer:
+    profiles: [tools]
+    build:
+      context: .
+      dockerfile: infra/onboarding/indexer.Dockerfile
+    environment:
+      AUTO_PM_IAM_MODE: enforce
+      AUTO_PM_RAG_CONTAINER: '1'
+      AUTO_PM_RAG_KEY: ${AUTO_PM_RAG_KEY:-}
+      AUTO_PM_PROJECTS_ROOT: /projects
+      AUTO_PM_RAG_CORPUS: /projects
+    volumes:
+      - projects:/projects
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: [/tmp]
+  runner:
+    profiles: [tools]
+    build:
+      context: .
+      target: onboarding-runner
+      args:
+        AUTO_PM_RELEASE_REVISION: "a7d1a6e53361f1d0f383b31b7509cf5d7ad6054353fd8271431bd2cb46fbf333"
+    environment:
+      AUTO_PM_IAM_RUNNER: '1'
+      AUTO_PM_IAM_RUNNER_ROOT: /data
+      AUTO_PM_IAM_AUTHORITY_URL: ${AUTO_PM_IAM_AUTHORITY_URL:-}
+      AUTO_PM_IAM_OPENCODE_BINARY: /usr/local/bin/opencode
+      OLLAMA_URL: http://ollama:11434
+    command: [python, -m, uvicorn, 'runner.api:from_env', --factory, --host, 0.0.0.0, --port, '8000']
+    healthcheck:
+      test: [CMD, python, -c, "import json,urllib.request; assert json.load(urllib.request.urlopen('http://127.0.0.1:8000/installation/readiness'))['ready']"]
+      interval: 5s
+      retries: 12
+    volumes:
+      - runner:/data
+volumes:
+  database:
+  installation:
+  installer-secrets:
+  ollama:
+  n8n:
+  openproject-db:
+  openproject-assets:
+  outline-db:
+  outline-cache:
+  outline-storage:
+  outline-auth:
+  outline-auth-config:
+  degoog:
+  runner:
+  projects:
+  corpus:
+networks:
+  installer:
+    internal: true

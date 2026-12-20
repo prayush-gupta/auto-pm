@@ -1,0 +1,352 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "maxItems": 80,
+  "items": {
+    "oneOf": [
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type",
+          "required",
+          "requirementId",
+          "command_ref",
+          "file_ref",
+          "target_ref",
+          "timeout_seconds",
+          "expect"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6000
+          },
+          "type": {
+            "const": "command"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "requirementId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6000
+          },
+          "command_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "file_ref": {
+            "const": ""
+          },
+          "target_ref": {
+            "const": ""
+          },
+          "timeout_seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 600
+          },
+          "expect": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "exit_code": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type",
+          "required",
+          "requirementId",
+          "command_ref",
+          "file_ref",
+          "target_ref",
+          "timeout_seconds",
+          "expect"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6000
+          },
+          "type": {
+            "const": "file"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "requirementId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6000
+          },
+          "command_ref": {
+            "const": ""
+          },
+          "file_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_ref": {
+            "const": ""
+          },
+          "timeout_seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 600
+          },
+          "expect": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "exists": {
+                "type": "boolean"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type",
+          "required",
+          "requirementId",
+          "command_ref",
+          "file_ref",
+          "target_ref",
+          "timeout_seconds",
+          "expect"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6000
+          },
+          "type": {
+            "const": "http"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "requirementId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6000
+          },
+          "command_ref": {
+            "const": ""
+          },
+          "file_ref": {
+            "const": ""
+          },
+          "target_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "timeout_seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 600
+          },
+          "expect": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 599
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type",
+          "required",
+          "requirementId",
+          "command_ref",
+          "file_ref",
+          "target_ref",
+          "timeout_seconds",
+          "expect"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6000
+          },
+          "type": {
+            "const": "service"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "requirementId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6000
+          },
+          "command_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "file_ref": {
+            "const": ""
+          },
+          "target_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "timeout_seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 600
+          },
+          "expect": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 599
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type",
+          "required",
+          "requirementId",
+          "command_ref",
+          "file_ref",
+          "target_ref",
+          "timeout_seconds",
+          "expect"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6000
+          },
+          "type": {
+            "const": "trace"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "requirementId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6000
+          },
+          "command_ref": {
+            "const": ""
+          },
+          "file_ref": {
+            "const": ""
+          },
+          "target_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "timeout_seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 600
+          },
+          "expect": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {}
+          }
+        }
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type",
+          "required",
+          "requirementId",
+          "command_ref",
+          "file_ref",
+          "target_ref",
+          "timeout_seconds",
+          "expect"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6000
+          },
+          "type": {
+            "const": "work_package"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "requirementId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6000
+          },
+          "command_ref": {
+            "const": ""
+          },
+          "file_ref": {
+            "const": ""
+          },
+          "target_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "timeout_seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 600
+          },
+          "expect": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {}
+          }
+        }
+      }
+    ]
+  }
+}

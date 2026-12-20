@@ -1,0 +1,18 @@
+# Existing local installation: reuse its original encryption key.
+# Append to the CURRENT deployment's Compose files; do not use an older snapshot.
+# This overlay configures storage only and preserves existing broker flags.
+services:
+  web:
+    environment:
+      AUTO_PM_API_KEYS_MASTER_KEY_FILE: /run/project-api-keys/master.key
+    volumes:
+      - type: volume
+        source: project-api-keys-master
+        target: /run/project-api-keys
+        read_only: true
+        volume:
+          nocopy: true
+volumes:
+  project-api-keys-master:
+    external: true
+    name: autopm-project-api-keys-master

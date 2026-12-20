@@ -1,0 +1,20 @@
+-- Run only after owner-reviewed recovery. No expiry initialization or write replay.
+ALTER TABLE iam.execution_authorizations VALIDATE CONSTRAINT runtime_finite_expires_at;
+ALTER TABLE iam.independent_authorizations VALIDATE CONSTRAINT runtime_finite_expires_at;
+ALTER TABLE iam.login_requests VALIDATE CONSTRAINT runtime_finite_expires_at;
+ALTER TABLE iam.recovery_sessions VALIDATE CONSTRAINT runtime_finite_expires_at;
+ALTER TABLE iam.service_grants VALIDATE CONSTRAINT runtime_finite_expires_at;
+ALTER TABLE iam.sessions VALIDATE CONSTRAINT runtime_finite_expires_at;
+ALTER TABLE iam.signing_keys VALIDATE CONSTRAINT runtime_finite_valid_until;
+ALTER TABLE pm_live.commands VALIDATE CONSTRAINT runtime_finite_lease_until;
+ALTER TABLE pm_planning.event_outbox VALIDATE CONSTRAINT runtime_finite_lease_until;
+ALTER TABLE pm_planning.llm_calls VALIDATE CONSTRAINT runtime_finite_dispatch_expires_at;
+ALTER TABLE pm_planning.model_lanes VALIDATE CONSTRAINT runtime_finite_lease_until;
+ALTER TABLE pm_planning.operations VALIDATE CONSTRAINT runtime_finite_lease_until;
+ALTER TABLE pm_planning.publications VALIDATE CONSTRAINT runtime_finite_lease_until;
+ALTER TABLE pm_planning.write_intents VALIDATE CONSTRAINT runtime_finite_lease_until;
+ALTER TABLE pm_proposal.runs VALIDATE CONSTRAINT runtime_finite_lease_until;
+ALTER TABLE pm_reporting.operations VALIDATE CONSTRAINT runtime_finite_lease_until;
+ALTER TABLE pm_reporting.publications VALIDATE CONSTRAINT runtime_finite_lease_until;
+ALTER TABLE pm_workspace.lifecycle_operations VALIDATE CONSTRAINT runtime_finite_lease_until;
+ALTER TABLE pm_workspace.sessions VALIDATE CONSTRAINT runtime_finite_expires;

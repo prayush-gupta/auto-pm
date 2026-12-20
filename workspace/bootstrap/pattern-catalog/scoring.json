@@ -1,0 +1,60 @@
+{
+  "version": "1.1.0",
+  "compareSharedEvidence": true,
+  "criteria": {
+    "simplicity": {
+      "weight": 30,
+      "anchors": [
+        "Unmanageable operational burden",
+        "Substantial extra operations",
+        "Manageable extra operations",
+        "Small operational burden",
+        "Simplest viable operation"
+      ]
+    },
+    "team": {
+      "weight": 20,
+      "anchors": [
+        "Beyond team capability",
+        "Significant skills or delivery gap",
+        "Achievable with material learning",
+        "Good team and delivery fit",
+        "Direct fit with demonstrated team capacity"
+      ]
+    },
+    "domain": {
+      "weight": 20,
+      "anchors": [
+        "Conflicts with domain boundaries",
+        "Weak separation of responsibilities",
+        "Adequate domain fit",
+        "Clear maintainable boundaries",
+        "Strong fit for evidenced domain complexity"
+      ]
+    },
+    "nfr": {
+      "weight": 20,
+      "anchors": [
+        "Fails a required NFR",
+        "Major unmitigated NFR risk",
+        "Meets NFRs with material mitigation",
+        "Meets evidenced NFRs",
+        "Meets evidenced NFRs with simple demonstrable headroom"
+      ]
+    },
+    "evolution": {
+      "weight": 10,
+      "anchors": [
+        "Blocks required integrations or change",
+        "Expensive required evolution",
+        "Adequate evolution and integration",
+        "Good fit for expected change",
+        "Direct fit for evidenced evolution and integrations"
+      ]
+    }
+  },
+  "tieBreak": [
+    "simplicity",
+    "profileId"
+  ]
+}

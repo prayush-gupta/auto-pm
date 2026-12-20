@@ -1,0 +1,12 @@
+# Separate qualification/feature image; leaves the running Workspace image intact.
+FROM autopm-workspace:local
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends git python3-venv tesseract-ocr poppler-utils \
+    && python3 -m venv /opt/rag-python \
+    && /opt/rag-python/bin/pip install --no-cache-dir pypdf==7.1.0 \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH="/opt/rag-python/bin:${PATH}"
+WORKDIR /opt/autopm
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+USER node

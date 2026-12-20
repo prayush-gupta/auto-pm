@@ -1,0 +1,227 @@
+.managerPanel #fields {display:grid;gap:8px}
+.managerPanel :is(#research-settings,#executor-settings):empty {display:none}
+.managerPanel li {padding-block:8px;overflow-wrap:anywhere}
+.managerPanel :is(#feature,#project,#provider) {width:100%}
+#settings-integrations .serviceBody {min-width:0;display:grid;gap:14px;container-type:inline-size}
+#settings-integrations :is(.serviceHead,.connectionActions,#connections li) {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#settings-integrations :is(.serviceHead h3,#connections) {margin:0;padding:0}
+#settings-integrations .serviceScopes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 6px}
+#settings-integrations .serviceScopes label {display:grid;gap:5px;min-width:0}
+#settings-integrations select {min-width:0;max-width:100%}
+#settings-integrations #connections li {padding:14px 0 4px;border-top:1px solid #d9e2ef;margin-top:12px}
+#settings-integrations #connections li>div:first-child {flex:1 1 200px}
+#settings-integrations .connectionActions {justify-content:flex-end;margin-left:auto}
+#settings-integrations :is(#integrationFeedback:empty,[hidden]) {display:none}
+#settings-integrations summary {cursor:pointer;font-weight:650}
+#settings-integrations #serviceSetup :is(fieldset,.setupTools) {min-width:0;display:grid;grid-template-columns:minmax(0,1fr);padding:0;border:none}
+#settings-integrations #serviceSetup .row {justify-content:flex-end;flex-wrap:wrap}
+#settings-integrations :is(#research-settings,#executor-settings,.settingsGroup)>label {display:grid;grid-template-columns:1fr minmax(0,48%);align-items:center;gap:10px;margin:10px 0}
+#settings-integrations :is(#research-settings,#executor-settings,.settingsGroup) label>* {min-width:0;width:100%}
+#settings-integrations {container:integrations / inline-size}
+@container (max-width:380px) {
+ #settings-integrations :is(.serviceScopes,#research-settings>label,#executor-settings>label,.settingsGroup>label) {grid-template-columns:minmax(0,1fr)}
+}
+#settings-integrations #runtimeServices {display:grid;gap:14px;min-width:0}
+#settings-integrations #runtimeServices:empty,#settings-integrations .serviceForm p:empty {display:none}
+#settings-integrations .serviceForm .inputs label {display:grid;grid-template-columns:1fr minmax(0,48%);gap:10px;align-items:center;margin-top:12px}
+#settings-integrations .serviceForm input {width:100%;min-width:0}
+#settings-integrations .serviceHead select {width:auto;max-width:100%}
+@container (max-width:380px) {
+ #settings-integrations .serviceForm .inputs label {grid-template-columns:minmax(0,1fr)}
+}
+#body :is(#appSettingsControls,.scopedManager) #settings-integrations :is([hidden],#executor-settings:empty,#research-settings:empty) {display:none}
+#body :is(#appSettingsControls,.scopedManager) #settings-integrations .serviceGrid>nav {padding:12px;gap:8px}
+#body :is(#appSettingsControls,.scopedManager) #settings-integrations .serviceScopes {margin:0}
+#body :is(#appSettingsControls,.scopedManager) #settings-integrations #connections li {margin:0;padding:12px 0}
+#body :is(#appSettingsControls,.scopedManager) #settings-integrations .serviceForm .inputs label:first-child {margin-top:0}
+#body :is(#appSettingsControls,.scopedManager) #settings-integrations {
+ .serviceGrid {display:grid;grid-template-columns:clamp(158px,22%,212px) minmax(0,1fr);background:var(--surface);border:1px solid var(--edge);border-radius:12px;align-items:start}
+ .serviceGrid>nav {position:sticky;top:8px;max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:12px;padding:12px 8px;box-shadow:none}
+ #serviceList {display:grid;gap:2px}
+ #serviceList h4 {margin:12px 10px 5px;color:var(--sub);font:600 11px/16px system-ui;letter-spacing:.07em;text-transform:uppercase}
+ #serviceList h4:first-child {margin-top:5px}
+ #serviceList button {display:block;width:100%;padding:9px 10px;text-align:left;white-space:normal;font-size:14px;font-weight:500;line-height:18px;background:transparent;border:0;box-shadow:none;border-radius:5px;color:var(--ink);height:auto;overflow-wrap:anywhere}
+ #serviceList button:hover {background:var(--soft)}
+ #serviceList button[aria-pressed=true] {background:#eaf1ff;color:#164eae;box-shadow:inset 3px 0 #275dcc;font-weight:650}
+ #serviceList button:focus:not(:focus-visible) {outline:none}
+ .serviceBody {gap:0;align-content:start;align-self:stretch;border-left:1px solid var(--edge);overflow-wrap:anywhere;--space:clamp(14px,2vw,24px)}
+ .serviceIntro,.serviceBody .prefCard {padding:var(--space);border:0;border-radius:0;background:none;box-shadow:none;gap:12px}
+ .serviceBody .prefCard {border-top:1px solid var(--edge)}
+ .serviceIntro h3 {font-size:20px;margin:0 0 4px}
+ .serviceIntro p {color:var(--sub);margin:0;font-size:14px}
+ .serviceBody h3,.serviceBody h2,.serviceBody summary {font-size:16px}
+ .serviceBody .serviceIntro h3 {font-size:20px}
+ .serviceHead {flex-wrap:wrap;gap:10px}
+ .serviceHead button {padding:7px 11px;font-size:13px}
+ .connectionActions {min-width:0;gap:6px}
+ .serviceBody .prefCard .prefCard {padding:14px 0 0}
+ .serviceBody :is(input,select,button) {max-width:100%;min-width:0}
+ .probeRow {display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:8px;border-top:1px solid var(--edge);font-size:14px}
+ .probeRow strong {font-weight:500;color:var(--sub)}
+ [data-result=true] {color:#147047}
+ [data-result=false] {color:#aa321f}
+ #serviceSetup .settingsGroup {padding:12px 0;border:0;box-shadow:none}
+ #serviceSetup .row p {flex-basis:100%}
+}
+@container integrations (max-width:580px) {
+ #body :is(#appSettingsControls,.scopedManager) #settings-integrations {
+  .serviceGrid {grid-template-columns: minmax(88px,30%) minmax(0,1fr)}
+  .serviceGrid>nav {padding:8px 3px}
+  #serviceList button {padding:9px 5px;font-size:12px}
+  #serviceList h4 {margin-left:5px;font-size:10px;overflow-wrap:anywhere}
+  .serviceBody {--space:10px}
+  .serviceBody :is(button,select,input) {white-space:normal;height:auto;overflow-wrap:anywhere}
+  .serviceHead .connectionActions {margin:0;justify-content:start}
+  .serviceBody .serviceHead {display:grid;grid-template-columns:minmax(0,1fr)}
+  .probeRow {flex-wrap:wrap}
+ }
+}
+#body :is(#appSettingsControls,.scopedManager) #settings-integrations {
+ .projectEditor:empty,#serviceSetup :is(p,div,section):empty {display:none}
+ #serviceSetup .settingsPage,#serviceSetup .setupTools {gap:12px}
+ #serviceSetup .settingsGroup {gap:8px;margin:0}
+ #serviceSetup .settingsGroup+.settingsGroup,#research-settings h4 {border-top:1px solid var(--edge);padding-top:16px}
+ #serviceSetup .row {padding:12px 0 0;margin:0}
+ #research-settings h4 {margin:8px 0 0;font-size:15px}
+ :is(#research-settings,#executor-settings) label {margin:0}
+ .serviceBody .serviceForm .inputs label {align-items:center}
+ #serviceSetup .settingsGroup>label {margin:4px 0}
+ .serviceBody :is(.serviceHead,.serviceScopes) select {width:100%;max-width:100%}
+ .serviceBody .serviceHead select {width:min(52%,340px)}
+}
+@container (max-width:380px) {
+ #body :is(#appSettingsControls,.scopedManager) #settings-integrations .serviceBody .serviceHead select {width:100%}
+}
+
+.scopedManager {min-width:0;width:100%;grid-column:1/-1}
+.scopedManager .prefCard {display:grid;grid-template-columns:minmax(0,1fr);min-width:0;align-content:start}
+.scopedManager .serviceBody :is(p,h2,h3) {margin:0}
+.scopedManager .serviceBody p {color:var(--sub);font-size:14px}
+#body :is(#appSettingsControls,.scopedManager) #settings-integrations {
+ #form,#fields {display:grid;gap:12px;min-width:0}
+ #form label {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,54%);align-items:center;gap:12px;margin:0}
+ #form label>* {width:100%;margin:0}
+ #form-title {font-size:14px}
+ #connectionDrawer {margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(480px,100vw);max-width:100vw;padding:22px;box-sizing:border-box;overflow:auto;background:var(--surface);border:0}
+ #connectionDrawer::backdrop {background:#15244245}
+ #connectionDrawer p {margin:14px 0}
+ #connections li {border-top:1px solid var(--edge)}
+ #connectionFeedback:empty {display:none}
+}
+@container (max-width:380px) {
+ #body :is(#appSettingsControls,.scopedManager) #settings-integrations #form label {grid-template-columns:minmax(0,1fr)}
+}
+#body :is(#appSettingsControls,.scopedManager) #settings-integrations {
+ #serviceSetup .settingsGroup[hidden] {display:none}
+ #serviceSetup .settingsGroup {border-radius:0}
+ #connectionPanel:has(#form[hidden]):has(#integrationFeedback:empty) {display:none}
+}
+#guidedDialog {width:min(760px,94vw);max-height:90dvh;overflow:auto;color:inherit;background:var(--panel,white);padding:20px;border:1px solid var(--edge);border-radius:14px}
+#guidedDialog::backdrop {background:rgb(15 23 42 / .45)}
+#guidedDialog h2 {font-size:1.2rem;margin:0}
+#guidedDialog :is(input,select,a,p) {max-width:100%;overflow-wrap:anywhere}
+#globalGuided {justify-self:end}
+
+/* Shared onboarding and workspace setup */
+#guidedDialog:has(.guidedFlow) {width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0}
+#guidedDialog:has(.guidedFlow)>header {display:none}
+#body .guidedFlow {
+ position:fixed;inset:0;z-index:1200;background:var(--surface);color:var(--ink);
+ display:grid;grid-template-columns:minmax(190px,240px) minmax(0,740px);
+ grid-template-rows:auto 1fr;justify-content:center;align-items:start;
+ overflow:auto;font:15px/1.45 "Segoe UI",system-ui,sans-serif;overscroll-behavior:contain;
+ padding:0 24px;gap:0 40px;text-align:left;
+}
+#body .guidedFlow * {box-sizing:border-box;overflow-wrap:anywhere;min-width:0}
+#body .guidedFlow .gfTop {grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;min-height:70px;border-bottom:1px solid var(--edge);font-size:18px;font-weight:700}
+#body .gfTop::before {content:"";width:10px;height:19px;background:linear-gradient(90deg,var(--accent) 40%,transparent 40% 60%,var(--accent) 60%);transform:skew(-20deg);margin-right:10px}
+#body .gfTop button {margin-left:auto}
+#body .guidedFlow .gfRail {display:grid;gap:4px;list-style:none;margin:36px 0;padding:0 20px 0 0;border-right:1px solid var(--edge);position:sticky;top:12px}
+#body .gfRail::before {content:"Setup progress";text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:700;color:var(--sub);padding:4px 12px 12px}
+#body .gfRail li {display:flex;gap:11px;align-items:center;padding:10px 12px;color:var(--sub);border-radius:8px;font-size:14px}
+#body .gfRail li span {display:grid;place-items:center;min-width:22px;height:22px;border:1px solid var(--edge);border-radius:50%;font-size:12px}
+#body .gfRail li[aria-current] {background:var(--tint);color:var(--accent);font-weight:600}
+#body .gfRail li[aria-current] span {background:var(--accent);color:var(--on);border-color:transparent}
+#body .guidedFlow .gfMain {display:block;padding:36px 0;max-width:100%}
+#body .guidedFlow :is(h1,h2) {font:700 26px/1.2 var(--title);letter-spacing:-.025em;margin:0 0 8px;outline:none}
+#body .guidedFlow p {font-size:14px;color:var(--sub);margin:4px 0 12px;line-height:1.5}
+#body .guidedFlow h1+p {margin-bottom:20px}
+#body .guidedFlow .gfChoice {display:flex;align-items:flex-start;gap:14px;padding:18px;border:1px solid var(--edge);border-radius:10px;cursor:pointer;margin:12px 0;font-size:16px;color:inherit}
+#body .guidedFlow .gfChoice:has(:checked) {background:var(--tint);border-color:var(--accent)}
+#body .guidedFlow .gfChoice p {margin:4px 0 0;font-weight:400}
+#body .guidedFlow input[type=radio] {width:17px;height:17px;min-height:0;flex:none;accent-color:var(--accent);margin:4px 0}
+#body .guidedFlow .gfRow {display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--edge);padding:9px 0;font-size:14px}
+#body .guidedFlow strong {font-weight:600}
+#body .gfRow small {display:block;color:var(--sub);font-size:13px;font-weight:400}
+#body .gfRow>div {text-align:right;max-width:60%}
+#body .guidedFlow .gfRow select {display:block;width:230px;max-width:100%;margin:0;padding:7px 24px 7px 10px;font-size:14px;min-height:36px}
+#body .guidedFlow .gfActions {display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px;border-top:1px solid var(--edge);padding-top:18px}
+#body .guidedFlow button {width:auto;min-height:36px;padding:8px 15px;border:1px solid var(--edge);background:var(--surface);color:var(--ink);font-weight:600;border-radius:7px;font-size:14px}
+#body .guidedFlow button+button {margin-left:6px}
+#body .guidedFlow button:hover {border-color:var(--accent)}
+#body .guidedFlow :is(.gfActions button:last-child,button[type=submit]) {margin-left:auto;background:var(--accent);color:var(--on);border-color:var(--accent);padding-inline:24px}
+#body .guidedFlow button:disabled {opacity:.55}
+#body .guidedFlow .setupOwner {display:grid;gap:16px;max-width:490px;padding:0;margin:0;border:0;box-shadow:none;background:none}
+#body .guidedFlow .setupOwner small {display:none}
+#body .guidedFlow .setupOwner label {display:grid;gap:6px}
+#body .guidedFlow .gfPanel {margin:0 0 0 auto;width:min(460px,100%);max-width:100%;max-height:none;height:100dvh;padding:24px;border:0;color:inherit;background:var(--surface)}
+#body .gfPanel::backdrop {background:#13223866}
+#body .gfPanel>button:first-child {float:right}
+#body .guidedFlow [role=status]:empty {display:none}
+@media(max-width:800px){
+ #body .guidedFlow {grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr;padding:0 16px}
+ #body .guidedFlow .gfRail {margin:12px 0 0;border:0;padding:0;position:static}
+ #body .gfRail::before,#body .gfRail li:not([aria-current]) {display:none}
+ #body .guidedFlow .gfMain {padding:20px 0}
+ #body .guidedFlow .gfTop {min-height:58px}
+}
+@media(max-width:520px){
+ #body .guidedFlow .gfRow {align-items:flex-start;flex-direction:column;gap:5px}
+ #body .gfRow>div,#body .guidedFlow .gfRow select {width:100%;max-width:100%;text-align:left}
+ #body .guidedFlow .gfChoice {padding:12px}
+}
+
+#body section.guidedFlow {width:100%;height:100dvh;max-width:none;margin:0;border:none;border-radius:0;box-shadow:none}
+#body .guidedFlow .gfTop {justify-content:flex-start}
+#body .guidedFlow .gfChoice input[type=radio] {width:17px;height:17px;min-height:17px;padding:0}
+#body .guidedFlow .gfActions button:last-child:enabled:hover {background:var(--accent);filter:brightness(.91)}
+#body .guidedFlow .gfMain>.settingsGroup {margin:14px 0;padding:16px;box-shadow:none}
+#body .guidedFlow .gfMain>.settingsGroup h3 {display:flex;align-items:center;justify-content:space-between}
+#body .guidedFlow .gfMain>.settingsGroup input {width:100%}
+#body .guidedFlow .gfRow select {width:min(100%,320px)}
+#body .guidedFlow .gfRow:has(select)>div {width:min(52%,320px)}
+@media(max-width:520px){#body .guidedFlow .gfRow:has(select)>div {width:100%}}
+
+#body #appSettingsControls #guidedDialog .guidedFlow .gfTop button,
+#body #appSettingsControls #guidedDialog .guidedFlow .gfActions button:last-child {margin-left:auto;width:auto}
+#body #appSettingsControls #guidedDialog .guidedFlow .gfActions button:last-child {
+ background:var(--accent);color:var(--on);border-color:var(--accent);padding:9px 22px
+}
+#body #appSettingsControls #guidedDialog .guidedFlow .gfMain>section[aria-label="Setup jobs"] {
+ display:block;padding:0;border:0;background:none;box-shadow:none;margin:0
+}
+#body .guidedFlow .gfActions button:last-child:disabled {cursor:default}
+@media (min-width:801px) and (max-height:790px) {
+ #body .guidedFlow .gfTop {min-height:56px}
+ #body .guidedFlow .gfMain {padding:20px 0 12px}
+ #body .guidedFlow .gfRow {padding:6px 0}
+ #body .guidedFlow .gfActions {margin-top:12px;padding-top:12px}
+}
+@media (max-width:520px) {
+ #body .guidedFlow .gfRow:has(select[data-tool]) {display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:8px}
+ #body .guidedFlow .gfRow select[data-tool] {padding-right:14px;font-size:13px}
+}
+
+
+#body #appSettingsControls #settings-integrations {
+ .probeRow.pending {color:var(--sub);background:var(--paper);padding:10px 12px}
+ .executorChoices {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px}
+ .executorChoices button {width:100%}
+ .executorChoices button[aria-pressed=true] {background:var(--tint);box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent)}
+ #savedPanel {padding:0;border:none}
+ &[data-service=executor] :is(#executor-settings,.serviceForm .inputs) label {grid-template-columns:minmax(0,160px) minmax(0,540px);margin:8px 0}
+ &[data-service=executor] #executor-settings>button {justify-self:start}
+}
+@container (max-width:540px) {
+ #body #appSettingsControls #settings-integrations[data-service=executor] :is(#executor-settings,.serviceForm .inputs) label {grid-template-columns:minmax(0,1fr)}
+}

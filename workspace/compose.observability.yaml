@@ -1,0 +1,11 @@
+# Optional tracing attachment for installations running the shared collector.
+# Combine with compose.yaml; it applies to the whole Workspace installation.
+services:
+  web:
+    networks: [observability]
+    environment:
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://autopm-gateway:4418}
+networks:
+  observability:
+    external: true
+    name: auto-pm_default

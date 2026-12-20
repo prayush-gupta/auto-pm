@@ -1,0 +1,551 @@
+[
+  {
+    "relation": "journey.document_plans",
+    "mode": "tracker"
+  },
+  {
+    "relation": "journey.ideas",
+    "mode": "tracker"
+  },
+  {
+    "relation": "journey.outline_bindings",
+    "mode": "tracker"
+  },
+  {
+    "relation": "journey.outline_users",
+    "mode": "tracker"
+  },
+  {
+    "relation": "journey.outline_versions",
+    "mode": "tracker"
+  },
+  {
+    "relation": "journey.pages",
+    "mode": "tracker"
+  },
+  {
+    "relation": "journey.processed_events",
+    "mode": "tracker"
+  },
+  {
+    "relation": "journey.project_actors",
+    "mode": "tracker"
+  },
+  {
+    "relation": "journey.project_config",
+    "mode": "tracker"
+  },
+  {
+    "relation": "journey.review_queue",
+    "mode": "view"
+  },
+  {
+    "relation": "journey.state_transitions",
+    "mode": "administrative"
+  },
+  {
+    "relation": "journey.stories",
+    "mode": "tracker"
+  },
+  {
+    "relation": "journey.story_events",
+    "mode": "tracker"
+  },
+  {
+    "relation": "journey.story_findings",
+    "mode": "tracker"
+  },
+  {
+    "relation": "journey.story_versions",
+    "mode": "tracker"
+  },
+  {
+    "relation": "journey.structure_checks",
+    "mode": "tracker"
+  },
+  {
+    "relation": "journey.structure_decisions",
+    "mode": "tracker"
+  },
+  {
+    "relation": "journey.structure_versions",
+    "mode": "tracker"
+  },
+  {
+    "relation": "journey.sync_limits",
+    "mode": "tracker"
+  },
+  {
+    "relation": "journey.sync_log",
+    "mode": "tracker"
+  },
+  {
+    "relation": "pm_live.action_context",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_live.actions",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_live.activities",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_live.artifact_approvals",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_live.artifact_publications",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_live.artifacts",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_live.commands",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_live.events",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_live.outbox",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_live.producer_secrets",
+    "mode": "administrative"
+  },
+  {
+    "relation": "pm_live.tracker_history_queue",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.adoption_exclusions",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.audit_log",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.blocker_answers",
+    "mode": "parent",
+    "foreignKey": "question_id",
+    "parent": "pm_planning.blocker_questions",
+    "parentKey": "id"
+  },
+  {
+    "relation": "pm_planning.blocker_approvals",
+    "mode": "parent",
+    "foreignKey": "answer_id",
+    "parent": "pm_planning.blocker_answers",
+    "parentKey": "id"
+  },
+  {
+    "relation": "pm_planning.blocker_batches",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.blocker_documents",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.blocker_origins",
+    "mode": "parent",
+    "foreignKey": "batch_id",
+    "parent": "pm_planning.blocker_batches",
+    "parentKey": "id"
+  },
+  {
+    "relation": "pm_planning.blocker_publications",
+    "mode": "parent",
+    "foreignKey": "answer_id",
+    "parent": "pm_planning.blocker_answers",
+    "parentKey": "id"
+  },
+  {
+    "relation": "pm_planning.blocker_questions",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.blocker_story_links",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.blocker_story_state",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.bootstrap_artifacts",
+    "mode": "parent",
+    "foreignKey": "attempt_id",
+    "parent": "pm_planning.bootstrap_attempts",
+    "parentKey": "id"
+  },
+  {
+    "relation": "pm_planning.bootstrap_attempts",
+    "mode": "parent",
+    "foreignKey": "run_id",
+    "parent": "pm_planning.bootstrap_runs",
+    "parentKey": "id"
+  },
+  {
+    "relation": "pm_planning.bootstrap_dependencies",
+    "mode": "parent",
+    "foreignKey": "artifact_id",
+    "parent": "pm_planning.bootstrap_artifacts",
+    "parentKey": "id"
+  },
+  {
+    "relation": "pm_planning.bootstrap_runs",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.change_requests",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.diagram_passes",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.diagram_registry",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.diagram_revisions",
+    "mode": "parent",
+    "foreignKey": "diagram_id",
+    "parent": "pm_planning.diagram_registry",
+    "parentKey": "diagram_id"
+  },
+  {
+    "relation": "pm_planning.doc_epic_map",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.epic_cleanup",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.epic_decisions",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.epic_merge_aliases",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.epic_planning_checkpoints",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.epic_planning_revisions",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.epic_registry",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.epic_structure",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.epic_structure_bindings",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.epic_structure_drafts",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.epic_structure_owners",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.epic_sync_snapshots",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.epics",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.event_outbox",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.llm_calls",
+    "mode": "parent",
+    "foreignKey": "operation_id",
+    "parent": "pm_planning.operations",
+    "parentKey": "id"
+  },
+  {
+    "relation": "pm_planning.llm_checkpoints",
+    "mode": "parent",
+    "foreignKey": "call_id",
+    "parent": "pm_planning.llm_calls",
+    "parentKey": "id"
+  },
+  {
+    "relation": "pm_planning.llm_results",
+    "mode": "parent",
+    "foreignKey": "operation_id",
+    "parent": "pm_planning.operations",
+    "parentKey": "id"
+  },
+  {
+    "relation": "pm_planning.mode_transitions",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.model_lanes",
+    "mode": "administrative"
+  },
+  {
+    "relation": "pm_planning.operations",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.planning_embeddings",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.project_modes",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.publications",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.recon_decisions",
+    "mode": "parent",
+    "foreignKey": "finding_id",
+    "parent": "pm_planning.recon_findings",
+    "parentKey": "id"
+  },
+  {
+    "relation": "pm_planning.recon_fact_cache",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.recon_findings",
+    "mode": "parent",
+    "foreignKey": "run_id",
+    "parent": "pm_planning.recon_runs",
+    "parentKey": "id"
+  },
+  {
+    "relation": "pm_planning.recon_ignored",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.recon_runs",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.requirement_changes",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.requirement_checkpoints",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.requirement_registry",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.stories",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.story_approvals",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.story_plan_dependencies",
+    "mode": "parent",
+    "foreignKey": "plan_id",
+    "parent": "pm_planning.story_plans",
+    "parentKey": "id"
+  },
+  {
+    "relation": "pm_planning.story_plan_items",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.story_plans",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.story_relations",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_planning.write_intents",
+    "mode": "direct",
+    "column": "project_id"
+  },
+  {
+    "relation": "pm_proposal.batches",
+    "mode": "administrative"
+  },
+  {
+    "relation": "pm_proposal.prompts",
+    "mode": "administrative"
+  },
+  {
+    "relation": "pm_proposal.receipts",
+    "mode": "parent",
+    "foreignKey": "run",
+    "parent": "pm_proposal.runs",
+    "parentKey": "id"
+  },
+  {
+    "relation": "pm_proposal.runs",
+    "mode": "direct",
+    "column": "project"
+  },
+  {
+    "relation": "pm_workspace.app_config",
+    "mode": "administrative"
+  },
+  {
+    "relation": "pm_workspace.artifact_answer_queue",
+    "mode": "direct",
+    "column": "project"
+  },
+  {
+    "relation": "pm_workspace.connection_profiles",
+    "mode": "direct",
+    "column": "project"
+  },
+  {
+    "relation": "pm_workspace.events",
+    "mode": "direct",
+    "column": "project"
+  },
+  {
+    "relation": "pm_workspace.execution_controls",
+    "mode": "direct",
+    "column": "project"
+  },
+  {
+    "relation": "pm_workspace.lifecycle_operations",
+    "mode": "direct",
+    "column": "project"
+  },
+  {
+    "relation": "pm_workspace.package_links",
+    "mode": "direct",
+    "column": "project"
+  },
+  {
+    "relation": "pm_workspace.passages",
+    "mode": "direct",
+    "column": "project"
+  },
+  {
+    "relation": "pm_workspace.features",
+    "mode": "root"
+  },
+  {
+    "relation": "pm_workspace.hierarchy_create_receipts",
+    "mode": "administrative"
+  },
+  {
+    "relation": "pm_workspace.project_connections",
+    "mode": "administrative"
+  },
+  {
+    "relation": "pm_workspace.project_repositories",
+    "mode": "administrative"
+  },
+  {
+    "relation": "pm_workspace.projects",
+    "mode": "administrative"
+  },
+  {
+    "relation": "pm_workspace.workspace_guidance",
+    "mode": "administrative"
+  },
+  {
+    "relation": "pm_workspace.sessions",
+    "mode": "legacy_session"
+  },
+  {
+    "relation": "pm_workspace.trace_install",
+    "mode": "administrative"
+  },
+  {
+    "relation": "pm_workspace.trace_outbox",
+    "mode": "administrative"
+  },
+  {
+    "relation": "pm_workspace.tracker_package_owners",
+    "mode": "administrative"
+  },
+  {
+    "relation": "pm_workspace.users",
+    "mode": "identity"
+  }
+]

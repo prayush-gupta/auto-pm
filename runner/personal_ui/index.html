@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Personal work · Auto-PM</title>
+  <link rel="stylesheet" href="panel.css">
+  <script defer src="retry-json.js"></script>
+  <script defer src="panel.js"></script>
+</head>
+<body>
+<main>
+  <header><h1>Personal work</h1></header>
+  <form id="connect">
+    <label>Project ID <input name="project" required autocomplete="off"></label>
+    <label>Owner credential <input name="credential" type="password" required autocomplete="off"></label>
+    <button>Open project</button>
+  </form>
+  <p id="status" role="status" aria-live="polite"></p>
+  <section id="project" hidden>
+    <header><h2 id="project-name"></h2><button id="refresh" type="button">Refresh status</button></header>
+    <p id="repository"></p>
+    <section>
+      <h3 id="draft-heading">New plan</h3>
+      <form id="draft">
+        <label>Title <input name="title" required maxlength="160"></label>
+        <label>Scope <textarea name="scope" required maxlength="12000" rows="4"></textarea></label>
+        <label>Acceptance checks, one per line <textarea name="checks" required rows="3"></textarea></label>
+        <label>Installed local model <input name="model" required maxlength="240"></label>
+        <button>Save draft for review</button>
+        <button id="new-draft" type="button" hidden>New plan</button>
+      </form>
+    </section>
+    <section aria-label="Saved work" id="work"></section>
+  </section>
+</main>
+</body>
+</html>

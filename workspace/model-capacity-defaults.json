@@ -1,0 +1,18 @@
+{
+  "maxContextTokens": 2097152,
+  "maxOutputTokens": 262144,
+  "localContextTokens": 8192,
+  "minimumMarginTokens": 256,
+  "maximumMarginTokens": 1024,
+  "marginDivisor": 16,
+  "defaultOutputDivisor": 4,
+  "orchestration": {
+    "bufferFraction": 0.015,
+    "maxBuffer": 1024,
+    "minimumReply": 1024,
+    "maxFitPasses": 3,
+    "maxPreDispatchRetries": 2,
+    "retryDelayMs": 300,
+    "maxSections": 128
+  }
+}

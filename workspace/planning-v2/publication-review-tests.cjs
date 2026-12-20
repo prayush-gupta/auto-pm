@@ -1,0 +1,26 @@
+const assert=require('node:assert/strict'),{randomUUID}=require('node:crypto'),{Pool}=require('pg');
+const engine=require('./engine.cjs'),pub=require('./publication.cjs'),publicationStatus=require('./publication-status.cjs'),{hash}=require('../planning-modes.cjs');
+const pool=new Pool({host:process.env.PGHOST||'postgres',database:process.env.PGDATABASE||'auto_pm_journey',user:'autopm_p3_reviewer',password:process.env.REVIEWER_PASSWORD});
+(async()=>{const db=await pool.connect();try{
+ await db.query('BEGIN');const project=randomUUID(),parent=randomUUID(),id=randomUUID();
+ const content={planningAcceptanceTest:true,approved:[{id:'source',title:'Requirements',text:'Users receive a saved request confirmation.'}],openProject:{id:3}};
+ await db.query('INSERT INTO pm_workspace.features(id,name,content) VALUES($1,$2,$3)',[project,'Publication review rollback fixture',content]);
+ const sources=engine.sourceSnapshot({content}),snapshot={sources,sourceHash:hash(sources),sections:engine.sections(sources,1000)};
+ const references=[{sectionId:snapshot.sections[0].sectionId}],epic={id:randomUUID(),title:'Requests',purpose:'Request lifecycle',scope:['Submission'],exclusions:[],storyGuidance:'Observable outcomes',references,uncertainty:[]};
+ const parentOutput={epics:[epic],uncertainty:[]},parentRevision=hash(parentOutput);
+ await db.query("INSERT INTO pm_proposal.runs(id,project,stage,snapshot,state,output,revision,approval) VALUES($1,$2,'consolidation',$3,'complete',$4,$5,$6)",[parent,project,snapshot,parentOutput,parentRevision,{revision:parentRevision}]);
+ const story={id:randomUUID(),title:'Receive confirmation',outcome:'The user receives confirmation',references,dependencies:[],uncertainty:[],parentId:epic.id},output={stories:[story],uncertainty:[]},revision=hash(output);
+ await db.query("INSERT INTO pm_proposal.runs(id,project,parent,stage,snapshot,state,output,revision,approval) VALUES($1,$2,$3,'stories',$4,'complete',$5,$6,$7)",[id,project,parent,{...snapshot,epic,parentRevision},output,revision,{revision}]);
+ const trackingEpic={id:90,subject:'Existing tracking Epic',description:{raw:'Owner content\n'+pub.marker(epic.id)},lockVersion:7,_links:{project:{href:'/api/v3/projects/3'},type:{href:'/api/v3/types/5'},status:{href:'/api/v3/statuses/12'}}};
+ const before=structuredClone(trackingEpic),inventory=[trackingEpic];let creates=0;
+ const call=async(method,path,body)=>{const collection=rows=>({_embedded:{elements:rows},total:rows.length});if(path.endsWith('/types'))return collection([{id:5,name:'Epic'},{id:6,name:'User story'}]);if(path==='/api/v3/statuses')return collection([{id:1,name:'Idea'}]);if(method==='GET'&&path.includes('/projects/'))return collection(inventory);if(method==='GET')return inventory.find(r=>r.id===Number(path.split('/').pop()));assert.equal(method,'POST');assert.equal(body._links.type.href,'/api/v3/types/6');creates++;const row={...body,id:100+creates,lockVersion:0};inventory.push(row);return row;};
+ let stored=await publicationStatus.status(db,parent);assert.equal(stored.plans[0].receipts.length,0);
+ const preview=await pub.preview(db,id);assert.equal(preview.projectId,3);assert.equal(preview.stories.length,1);
+ let result=await pub.publish(db,id,call);assert.equal(result.state,'complete');assert.equal(creates,1);assert.equal(result.receipts[0].trackerId,90);assert.deepEqual(trackingEpic,before);
+ stored=await publicationStatus.status(db,parent);assert.equal(stored.plans[0].receipts.length,2);assert(stored.plans[0].receipts.every(r=>r.state==='confirmed'&&r.tracker_id));assert.equal(stored.projectId,3);
+ result=await pub.publish(db,id,call);assert.equal(result.state,'complete');assert.equal(creates,1);assert.deepEqual(trackingEpic,before);
+ inventory[1].subject='Owner edit';inventory[1].lockVersion++;
+ result=await pub.publish(db,id,call);assert.equal(result.state,'partial');assert.match(result.error,/edited externally/);assert.equal(inventory[1].subject,'Owner edit');stored=await publicationStatus.status(db,parent);assert(stored.plans[0].receipts.some(r=>r.state==='conflict'));
+ await db.query('UPDATE pm_proposal.runs SET approval=NULL WHERE id=$1',[id]);await assert.rejects(pub.preview(db,id),/Approve the exact/);
+ console.log('PASS approved publication preview, existing Epic marker recovery without receipt, unchanged Epic content/lock/status, missing-story-only creation, duplicate-free retry, external edit preservation, unapproved plan rejection, persisted status receipt recovery and conflicts (mock OpenProject, rollback database)');
+}finally{await db.query('ROLLBACK');db.release();}})().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>pool.end());

@@ -1,0 +1,3 @@
+BEGIN;
+ALTER TABLE rag.sources ADD COLUMN IF NOT EXISTS exclusions text[] NOT NULL DEFAULT '{}';
+COMMIT;

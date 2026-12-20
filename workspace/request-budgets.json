@@ -1,0 +1,27 @@
+{
+  "foundation": {
+    "outerMs": 1800000,
+    "finalizeMs": 60000,
+    "minAttemptMs": 600000,
+    "controlMs": 60000
+  },
+  "grooming": {
+    "contextMs": 120000
+  },
+  "model": {
+    "attemptMs": 900000,
+    "maxAttemptMs": 3600000,
+    "firstActivityMs": 180000,
+    "reasoningIdleMs": 120000,
+    "outputIdleMs": 120000
+  },
+  "bridge": {
+    "finalizeMs": 60000,
+    "ragBackendMs": 1800000
+  },
+  "inbound": {
+    "requestTimeout": 30000,
+    "headersTimeout": 15000,
+    "connectionsCheckingInterval": 1000
+  }
+}

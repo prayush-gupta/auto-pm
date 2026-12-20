@@ -1,0 +1,56 @@
+{
+  "formatVersion": 1,
+  "scope": "all configured projects",
+  "upgradeOnly": true,
+  "supportedBaseline": "Existing full runtime schema with the listed relations. This is not a historical-schema bootstrap or a clean-install certification.",
+  "requiredRelations": [
+    "iam.execution_authorizations",
+    "iam.independent_authorizations",
+    "iam.login_requests",
+    "iam.recovery_sessions",
+    "iam.service_grants",
+    "iam.sessions",
+    "iam.signing_keys",
+    "pm_live.commands",
+    "pm_planning.event_outbox",
+    "pm_planning.llm_calls",
+    "pm_planning.model_lanes",
+    "pm_planning.operations",
+    "pm_planning.publications",
+    "pm_planning.write_intents",
+    "pm_proposal.runs",
+    "pm_reporting.operations",
+    "pm_reporting.publications",
+    "pm_workspace.lifecycle_operations",
+    "pm_workspace.sessions",
+    "pm_planning.llm_results"
+  ],
+  "excluded": [
+    "Optional model-result retention may remain infinite.",
+    "Historical Journey/Workspace project-specific initialization is not executed by this upgrade path."
+  ],
+  "migrations": [
+    {
+      "id": "0001-finite-runtime-expirations",
+      "path": "infra/runtime-migrations/0001-finite-runtime-expirations.sql",
+      "sha256": "15723c6fbea12bb1babaa00914fe79067d55b4890370f30cab1ab0a4fc508a2f",
+      "dependsOn": []
+    },
+    {
+      "id": "0002-validate-runtime-expirations",
+      "path": "infra/runtime-migrations/0002-validate-runtime-expirations.sql",
+      "sha256": "2b4b7c16988314da93a7410a2bdee1fecaa5d5349b0656d6f5ce6412709c7433",
+      "dependsOn": [
+        "0001-finite-runtime-expirations"
+      ]
+    },
+    {
+      "id": "0003-optional-model-retention",
+      "path": "infra/runtime-migrations/0003-optional-model-retention.sql",
+      "sha256": "b7eeb745c77e57b5ba17438d027e97a73a3be334fd88eaa40831dbb7e6eedc17",
+      "dependsOn": [
+        "0002-validate-runtime-expirations"
+      ]
+    }
+  ]
+}

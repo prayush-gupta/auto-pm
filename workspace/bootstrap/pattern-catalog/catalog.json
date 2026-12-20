@@ -1,0 +1,361 @@
+{
+  "catalogVersion": "1.1.0",
+  "entries": [
+    {
+      "id": "modular-monolith",
+      "name": "Modular monolith",
+      "dimension": "system_style",
+      "catalogVersion": "1.1.0",
+      "fitsWhen": [
+        "Small delivery team",
+        "Application with evolving domain boundaries"
+      ],
+      "doesNotFitWhen": [
+        "Required independent deployment or isolation of services"
+      ],
+      "consequences": [
+        "One deployment unit; explicit modules limit coupling"
+      ],
+      "compatibleWith": [],
+      "incompatibleWith": [],
+      "scopeOptions": [
+        "system"
+      ],
+      "capabilities": [
+        "single_deployment"
+      ],
+      "obligations": [
+        {
+          "id": "module-boundaries",
+          "target": "repositoryStructure",
+          "text": "Document modules, ownership and allowed dependencies; enforce cross-module access through declared interfaces.",
+          "verification": "Boundary checks reject forbidden module imports.",
+          "applicability": "selected_scope"
+        }
+      ],
+      "foundationImplications": [
+        "Document modules, ownership and allowed dependencies; enforce cross-module access through declared interfaces."
+      ],
+      "requiresJustification": false
+    },
+    {
+      "id": "layered",
+      "name": "Layered",
+      "dimension": "system_style",
+      "catalogVersion": "1.1.0",
+      "fitsWhen": [
+        "Straightforward request/response application"
+      ],
+      "doesNotFitWhen": [
+        "Frequent changes span every layer or require isolated domain modules"
+      ],
+      "consequences": [
+        "Simple layering; changes may cross layers"
+      ],
+      "compatibleWith": [],
+      "incompatibleWith": [],
+      "scopeOptions": [
+        "system"
+      ],
+      "capabilities": [
+        "single_deployment"
+      ],
+      "obligations": [
+        {
+          "id": "layer-direction",
+          "target": "repositoryStructure",
+          "text": "Define presentation, application and persistence layers with one-way dependencies.",
+          "verification": "Dependency checks reject upward imports.",
+          "applicability": "selected_scope"
+        }
+      ],
+      "foundationImplications": [
+        "Define presentation, application and persistence layers with one-way dependencies."
+      ],
+      "requiresJustification": false
+    },
+    {
+      "id": "microservices",
+      "name": "Microservices",
+      "dimension": "system_style",
+      "catalogVersion": "1.1.0",
+      "fitsWhen": [
+        "Independent deployment, scaling or isolation is explicitly required"
+      ],
+      "doesNotFitWhen": [
+        "Small team without operational capacity",
+        "No justified distributed boundary"
+      ],
+      "consequences": [
+        "Distributed failure, deployment and data ownership overhead"
+      ],
+      "compatibleWith": [],
+      "incompatibleWith": [],
+      "scopeOptions": [
+        "system"
+      ],
+      "capabilities": [
+        "distributed",
+        "independent_deployment"
+      ],
+      "obligations": [
+        {
+          "id": "service-boundaries",
+          "target": "repositoryStructure",
+          "text": "Define service contracts, ownership and independently buildable deployment units.",
+          "verification": "Contract and dependency checks cover each service boundary.",
+          "applicability": "selected_scope"
+        },
+        {
+          "id": "service-operations",
+          "target": "infrastructure",
+          "text": "Provide service health checks, tracing, deployment and failure-recovery checks.",
+          "verification": "Exercise service startup, health and an unavailable dependency.",
+          "applicability": "selected_scope"
+        }
+      ],
+      "foundationImplications": [
+        "Define service contracts, ownership and independently buildable deployment units.",
+        "Provide service health checks, tracing, deployment and failure-recovery checks."
+      ],
+      "requiresJustification": true
+    },
+    {
+      "id": "event-driven",
+      "name": "Event-driven",
+      "dimension": "system_style",
+      "catalogVersion": "1.1.0",
+      "fitsWhen": [
+        "Asynchronous workflows and decoupled producers/consumers dominate"
+      ],
+      "doesNotFitWhen": [
+        "Immediate end-to-end consistency is mandatory"
+      ],
+      "consequences": [
+        "Ordering, duplicate delivery and eventual consistency need explicit handling"
+      ],
+      "compatibleWith": [],
+      "incompatibleWith": [],
+      "scopeOptions": [
+        "system"
+      ],
+      "capabilities": [
+        "asynchronous",
+        "eventual_consistency"
+      ],
+      "obligations": [
+        {
+          "id": "event-contracts",
+          "target": "repositoryStructure",
+          "text": "Define versioned event contracts, producer/consumer ownership, idempotency and ordering rules.",
+          "verification": "Replay and duplicate-event tests verify consumer behavior.",
+          "applicability": "selected_scope"
+        },
+        {
+          "id": "event-delivery",
+          "target": "infrastructure",
+          "text": "Define the applicable event transport and delivery/retry/recovery behavior.",
+          "verification": "Delivery failure and retry tests verify event handling.",
+          "applicability": "selected_scope"
+        }
+      ],
+      "foundationImplications": [
+        "Define versioned event contracts, producer/consumer ownership, idempotency and ordering rules.",
+        "Define the applicable event transport and delivery/retry/recovery behavior."
+      ],
+      "requiresJustification": true
+    },
+    {
+      "id": "pipeline-workflow",
+      "name": "Pipeline / workflow",
+      "dimension": "system_style",
+      "catalogVersion": "1.1.0",
+      "fitsWhen": [
+        "Work is naturally a sequence or graph of processing steps"
+      ],
+      "doesNotFitWhen": [
+        "Highly interactive domain behavior dominates"
+      ],
+      "consequences": [
+        "Explicit step state; retries and partial failure need design"
+      ],
+      "compatibleWith": [],
+      "incompatibleWith": [],
+      "scopeOptions": [
+        "system",
+        "components"
+      ],
+      "capabilities": [
+        "workflow"
+      ],
+      "obligations": [
+        {
+          "id": "workflow-state",
+          "target": "repositoryStructure",
+          "text": "Define step contracts, state transitions, checkpointing and retry ownership.",
+          "verification": "Interrupted-step and replay tests verify recovery.",
+          "applicability": "selected_scope"
+        }
+      ],
+      "foundationImplications": [
+        "Define step contracts, state transitions, checkpointing and retry ownership."
+      ],
+      "requiresJustification": true
+    },
+    {
+      "id": "plugin-microkernel",
+      "name": "Plugin / microkernel",
+      "dimension": "system_style",
+      "catalogVersion": "1.1.0",
+      "fitsWhen": [
+        "Extensibility through independently implemented plugins is required"
+      ],
+      "doesNotFitWhen": [
+        "A stable extension contract has no product need"
+      ],
+      "consequences": [
+        "Extension lifecycle, compatibility and trust boundaries add work"
+      ],
+      "compatibleWith": [],
+      "incompatibleWith": [],
+      "scopeOptions": [
+        "system"
+      ],
+      "capabilities": [
+        "extensible"
+      ],
+      "obligations": [
+        {
+          "id": "plugin-contract",
+          "target": "repositoryStructure",
+          "text": "Define the kernel/plugin API, lifecycle, compatibility and trust boundaries.",
+          "verification": "Plugin loading, incompatible versions and failure isolation are tested.",
+          "applicability": "selected_scope"
+        }
+      ],
+      "foundationImplications": [
+        "Define the kernel/plugin API, lifecycle, compatibility and trust boundaries."
+      ],
+      "requiresJustification": true
+    },
+    {
+      "id": "hexagonal",
+      "name": "Hexagonal",
+      "dimension": "code_structure",
+      "catalogVersion": "1.1.0",
+      "fitsWhen": [
+        "Domain logic benefits from isolated external adapters"
+      ],
+      "doesNotFitWhen": [
+        "A trivial script does not justify ports and adapters"
+      ],
+      "consequences": [
+        "Testable core; additional interface and adapter code"
+      ],
+      "compatibleWith": [],
+      "incompatibleWith": [],
+      "scopeOptions": [
+        "system",
+        "components"
+      ],
+      "capabilities": [
+        "isolated_domain"
+      ],
+      "obligations": [
+        {
+          "id": "ports-adapters",
+          "target": "repositoryStructure",
+          "text": "Keep the domain core independent of external adapters and define explicit ports.",
+          "verification": "Dependency checks and adapter contract tests enforce the ports.",
+          "applicability": "selected_scope"
+        }
+      ],
+      "foundationImplications": [
+        "Keep the domain core independent of external adapters and define explicit ports."
+      ],
+      "requiresJustification": true
+    },
+    {
+      "id": "cqrs",
+      "name": "CQRS",
+      "dimension": "integration_data",
+      "catalogVersion": "1.1.0",
+      "fitsWhen": [
+        "Read and write models have evidenced different needs"
+      ],
+      "doesNotFitWhen": [
+        "Simple CRUD with no justified model separation"
+      ],
+      "consequences": [
+        "Separate models introduce synchronization and consistency decisions"
+      ],
+      "compatibleWith": [],
+      "incompatibleWith": [],
+      "scopeOptions": [
+        "system",
+        "components"
+      ],
+      "capabilities": [
+        "separate_read_write"
+      ],
+      "obligations": [
+        {
+          "id": "read-write-models",
+          "target": "repositoryStructure",
+          "text": "Define separate command/query contracts and read-model synchronization rules.",
+          "verification": "Command/query separation and projection consistency tests pass.",
+          "applicability": "selected_scope"
+        }
+      ],
+      "foundationImplications": [
+        "Define separate command/query contracts and read-model synchronization rules."
+      ],
+      "requiresJustification": true
+    },
+    {
+      "id": "event-sourcing",
+      "name": "Event sourcing",
+      "dimension": "integration_data",
+      "catalogVersion": "1.1.0",
+      "fitsWhen": [
+        "Reconstruction of historical domain state is explicitly required"
+      ],
+      "doesNotFitWhen": [
+        "Audit logging alone meets the need"
+      ],
+      "consequences": [
+        "Event schema evolution, replay and projection operations add complexity"
+      ],
+      "compatibleWith": [],
+      "incompatibleWith": [],
+      "scopeOptions": [
+        "system",
+        "components"
+      ],
+      "capabilities": [
+        "event_history"
+      ],
+      "obligations": [
+        {
+          "id": "event-history",
+          "target": "repositoryStructure",
+          "text": "Define an append-only domain event history, schema evolution and deterministic replay.",
+          "verification": "Historical event fixtures replay to expected state.",
+          "applicability": "selected_scope"
+        },
+        {
+          "id": "event-store",
+          "target": "infrastructure",
+          "text": "Provide event persistence, backup/recovery and projection rebuild procedures.",
+          "verification": "Recovery and projection rebuild checks pass.",
+          "applicability": "selected_scope"
+        }
+      ],
+      "foundationImplications": [
+        "Define an append-only domain event history, schema evolution and deterministic replay.",
+        "Provide event persistence, backup/recovery and projection rebuild procedures."
+      ],
+      "requiresJustification": true
+    }
+  ]
+}

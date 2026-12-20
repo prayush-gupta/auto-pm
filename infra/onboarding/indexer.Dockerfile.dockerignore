@@ -1,0 +1,13 @@
+**
+!tools/
+!tools/rag_index.py
+!tools/folder_rag.py
+!infra/
+!infra/onboarding/
+!infra/onboarding/indexer.py
+!infra/onboarding/indexer-requirements.txt
+!vendor/
+!vendor/auto-rag/
+!vendor/auto-rag/SHA256SUMS
+!vendor/auto-rag/localrag/
+!vendor/auto-rag/localrag/*.py

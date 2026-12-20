@@ -1,0 +1,7 @@
+# Optional overlay: does not enable IAM unless deliberately supplied by operator.
+services:
+  web:
+    env_file:
+      - ${IAM_ENV_FILE:?Set an absolute protected IAM environment file}
+    volumes:
+      - ${IAM_CONFIGURATION_DIRECTORY:?Set a protected IAM configuration directory}:/run/autopm-iam:ro

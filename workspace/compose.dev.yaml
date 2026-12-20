@@ -1,0 +1,8 @@
+# Explicit source-mount override for local development. Normal startup runs the
+# complete source packaged in the shared image.
+services:
+  web:
+    environment:
+      AUTO_PM_SOURCE_MODE: development
+    volumes:
+      - "./:/workspace:ro"

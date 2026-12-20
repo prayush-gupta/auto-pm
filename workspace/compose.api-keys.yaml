@@ -1,0 +1,15 @@
+# Optional overlay; the installation starts normally without key storage enabled.
+# docker compose -f compose.yaml -f compose.api-keys.yaml up -d web
+services:
+  web:
+    environment:
+      AUTO_PM_MODEL_BROKER: "1"
+      AUTO_PM_MODEL_RESULTS: "1"
+      MODEL_BROKER_PASSWORD: ${MODEL_BROKER_PASSWORD:?Set the existing broker database role password}
+      AUTO_PM_RUNNER_BROKER: "1"
+      AUTO_PM_API_KEYS_MASTER_KEY_FILE: /run/secrets/project_api_keys_master
+    secrets:
+      - project_api_keys_master
+secrets:
+  project_api_keys_master:
+    file: ${AUTO_PM_API_KEYS_MASTER_KEY_HOST_FILE:?Set the absolute path of the operator-owned master key file}

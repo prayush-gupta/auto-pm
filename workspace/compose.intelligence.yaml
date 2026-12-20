@@ -1,0 +1,13 @@
+# Apply after the existing managed IAM runtime is commissioned. No replacement IdP.
+services:
+  web:
+    image: autopm-intelligence:local
+    environment:
+      AUTO_PM_INTELLIGENCE: "1"
+      AUTO_PM_INTELLIGENCE_LOCAL_OLLAMA: "1"
+      AUTO_PM_INTELLIGENCE_EMBED_DEVICE: cpu
+      AUTO_PM_INTELLIGENCE_MODEL_IDENTITY: ${AUTO_PM_INTELLIGENCE_MODEL_IDENTITY:?Pin the installed embedding model digest}
+      AUTO_PM_INTELLIGENCE_BINDINGS_FILE: ${AUTO_PM_INTELLIGENCE_BINDINGS_FILE:-}
+      AUTO_PM_INTELLIGENCE_SCHEDULE_FILE: ${AUTO_PM_INTELLIGENCE_SCHEDULE_FILE:-}
+      # Existing IAM control identity, provider, secrets and signed gate settings
+      # must come from the qualified IAM deployment, not from this feature file.

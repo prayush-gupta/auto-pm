@@ -1,0 +1,93 @@
+
+dialog .retrySections .retryTabs {display:none}
+.modelRetryDialog:has(.retrySections) form {margin:0;padding:0;gap:0}
+.modelRetryDialog:has(.retrySections) h2 {overflow-wrap:anywhere}
+.modelRetryDialog:has(.retrySections) select {height:38px;padding-block:5px}
+.modelRetryDialog:has(.retrySections) footer {justify-content:flex-end}
+dialog:has(.retrySections) {width:min(1120px,96vw);max-width:96vw;max-height:94dvh;box-sizing:border-box;overflow:auto;padding:18px 22px;color:var(--ink,#172438);background:var(--surface,#fff)}
+.modelRetryDialog .retryReason {margin:8px 0;color:var(--sub);font-size:14px}
+.modelRetryDialog .retryReason summary {cursor:pointer}
+.modelRetryDialog:has([data-mode=edit]:not([hidden]) .retrySections) fieldset {display:grid;grid-template-columns:1fr 1fr;gap:0 16px;border:none;padding:0}
+.modelRetryDialog:has(.retrySections) :is(legend,[data-mode=edit],label:has([name=feedback]:disabled),button:disabled[value=assumptions]) {grid-column:1/-1}
+.modelRetryDialog:has(.retrySections) :is(legend,label:has([name=feedback]:disabled),button:disabled[value=assumptions],[data-mode=edit]>p) {display:none}
+.modelRetryDialog:has(.retrySections) label {margin:5px 0;font-size:13px}
+.modelRetryDialog:has(.retrySections) [data-mode=model] p {margin:0;font-size:12px}
+.modelRetryDialog:has(.retrySections) footer {position:sticky;bottom:-18px;background:var(--surface,#fff);padding:10px 0;margin:0;z-index:2}
+dialog .retrySections {--line:var(--edge,#cfdad8);--blue:var(--accent,#136759);--muted:var(--sub,#50615f);--pale:var(--soft,#edf3f2);min-width:0;font:14px/1.45 system-ui,sans-serif;margin:8px 0}
+dialog .retrySections [hidden],.retrySections p:empty {display:none!important}
+.retrySections .retryBudget {border-radius:10px;background:var(--pale);margin-bottom:12px;padding:10px 14px;font-variant-numeric:tabular-nums}
+.retrySections .retryBudget p {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin:0;font-size:13px}
+.retrySections .retryBudget br {display:none}
+.retrySections progress {display:block;height:9px;margin-top:6px}
+.retrySections [data-over=true] strong:last-child,.retrySections [role=alert] {color:var(--danger,#ac3434)}
+.retryPanes {display:grid;grid-template-columns:40% 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;height:clamp(285px,calc(94dvh - 385px),720px)}
+.retryPanes>div {min-width:0;min-height:0;display:flex;flex-direction:column;padding:0;margin:0;background:transparent}
+.retryPanes>div+div {border-left:1px solid var(--line)}
+.retrySections .retryBar {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--pale)}
+dialog .retrySections button {background:transparent;border:0;box-shadow:none;color:var(--blue);font:600 13px/1.4 system-ui;padding:5px 7px;min-height:0;cursor:pointer;margin:0}
+dialog .retrySections button:hover {text-decoration:underline}
+dialog .retrySections input[type=search] {width:calc(100% - 20px);margin:10px;padding:9px 12px;font-size:14px;box-sizing:border-box;border:1px solid var(--line);border-radius:7px}
+.retryTree,.retryReader {flex:1;overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-gutter:stable;overflow-wrap:anywhere}
+.retryTree {padding:0 6px 12px 10px}
+.retryTree details {padding-left:12px;border-left:1px solid var(--line);margin-left:13px}
+.retryTree summary {cursor:pointer;font-size:12px;color:var(--blue);padding:0 0 7px}
+.retryTree .retryLine {display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:5px;border-top:1px solid var(--line);padding:7px 3px}
+dialog .retrySections .retryLine label {display:contents}
+dialog .retrySections .retryLine input {width:17px;height:17px;margin:0;accent-color:var(--blue);cursor:pointer}
+.retryLine label small {grid-column:3;grid-row:1;color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}
+dialog .retrySections .retryJump {grid-column:2;grid-row:1;text-align:left;color:inherit;padding:3px;min-width:0;font-size:14px}
+.retryJump span,.retryJump small {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.retryJump small {color:var(--muted);font-weight:400;font-size:12px}
+.retryJump:disabled {text-decoration:line-through;opacity:.6}
+.retryLine:hover,.retryReader .reading {background:var(--pale)}
+.retryReader {padding:8px 18px 24px}
+.retryReader div {padding:6px 0 6px 12px;border-left:2px solid var(--line);margin:6px 0}
+.retryReader div.reading {border-color:var(--blue)}
+.retryReader strong {color:var(--blue);font:600 14px/1.5 system-ui}
+.retryReader strong small {margin-left:8px;color:var(--muted)}
+dialog .retryReader p {white-space:pre-wrap;margin:4px 0 0;line-height:1.65;font-size:15px;color:inherit}
+dialog .retrySections textarea {flex:1;resize:none;margin:0;padding:16px;font:14px/1.6 monospace;border:none;min-height:0;width:100%;box-sizing:border-box}
+.retryHint {display:block;color:var(--muted);margin:8px 0}
+@media(max-width:740px){
+ dialog:has(.retrySections) {padding:12px;width:98vw;max-width:98vw}
+ .retryPanes {grid-template-columns:100%;height:auto}
+ dialog .retrySections .retryTabs {display:flex;gap:4px;margin-bottom:6px}
+ dialog .retryTabs button {flex:1;padding:7px}
+ dialog .retryTabs button[aria-pressed=true] {background:var(--blue);color:var(--on,#fff);border-radius:6px}
+ .retrySections[data-reading=true] .retryPanes>div:first-child,.retrySections[data-reading=false] .retryPanes>div+div {display:none}
+ .retryPanes>div {height:clamp(245px,calc(94dvh - 455px),560px)}
+ .retryPanes>div:first-child .retryBar button {display:none}
+ dialog .retryTabs .mobileReset {flex:1.8}
+ .modelRetryDialog:has(.retrySections) h2 {font-size:17px}
+ .modelRetryDialog:has(.retrySections) [data-call-retry]>label,.modelRetryDialog:has(.retrySections) [data-mode=model] label {grid-template-columns:90px minmax(0,1fr);align-items:center}
+ .modelRetryDialog:has(.retrySections) select {font-size:13px}
+ .retrySections .retryBar {padding:6px 8px;font-size:13px}
+ .retryPanes>div+div {border-left:0;border-top:1px solid var(--line)}
+ .modelRetryDialog:has(.retrySections) footer {bottom:-12px}
+ .modelRetryDialog:has([data-mode=edit]:not([hidden]) .retrySections) fieldset {grid-template-columns:100%}
+ .retrySections .retryBudget {position:sticky;top:-12px;z-index:2}
+}
+dialog {max-width:min(620px,94vw);max-height:90vh;overflow:auto}
+dialog textarea {font:13px/1.5 monospace;width:100%;box-sizing:border-box}
+:root {
+  font-family: system-ui, sans-serif;
+  color: #172422;
+  background: #eef3f1;
+  color-scheme: light;
+}
+main { max-width: 60rem; margin: 2rem auto; padding: 0 1rem 2rem; }
+section, article, #connect { background: white; border: 1px solid #becdc7; border-radius: .65rem; padding: 1rem; margin: 1rem 0; }
+#project, #work { border: 0; background: transparent; padding: 0; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+h1, h2, h3 { margin: .15em 0 .55em; }
+label { display: grid; gap: .35rem; margin: 0 0 .75rem; }
+input, textarea, button { font: inherit; border: 1px solid #8ca59c; padding: .55rem .7rem; border-radius: .35rem; }
+textarea { resize: vertical; }
+button { background: #136759; color: white; cursor: pointer; margin-right: .4rem; }
+button:disabled { opacity: .6; cursor: wait; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #6852bc; outline-offset: 2px; }
+pre { overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; padding: .75rem; background: #eef3f1; }
+p, dd { overflow-wrap: anywhere; }
+dt { font-weight: 650; }
+dd { margin: 0 0 .6em; }
+small { color: #40504a; }

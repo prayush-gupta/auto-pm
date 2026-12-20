@@ -1,0 +1,3 @@
+BEGIN;
+ALTER TABLE rag.jobs ADD COLUMN IF NOT EXISTS rebuild boolean NOT NULL DEFAULT false;
+COMMIT;

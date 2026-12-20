@@ -1,0 +1,8 @@
+**
+!journey/
+!journey/*.sql
+!workspace/
+!workspace/**/*.sql
+!infra/
+!infra/onboarding/
+!infra/onboarding/database-*.sh

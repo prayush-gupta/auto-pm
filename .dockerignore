@@ -1,0 +1,27 @@
+**
+!requirements.txt
+!requirements.lock
+!runner/
+!runner/*.py
+!runner/*.mjs
+!runner/personal_ui/
+!runner/personal_ui/*
+!Dockerfile
+!workspace/
+!workspace/request-budgets.json
+!workspace/runtime-safety-defaults.json
+!workspace/model-capacity-defaults.json
+!workspace/public/
+!workspace/public/retry-json.js
+!workspace/build-release-identity.py
+
+# These exclusions also apply to any future source allowlist entries.
+**/.state
+**/.git
+**/node_modules
+**/__pycache__
+**/.env*
+**/*.dpapi
+**/*.log
+**/test-results
+**/playwright-report

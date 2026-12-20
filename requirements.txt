@@ -1,0 +1,9 @@
+fastapi==0.165.0
+-c requirements.lock
+uvicorn==0.54.0
+pydantic==2.14.4
+opentelemetry-api==1.45.3
+opentelemetry-sdk==1.45.3
+opentelemetry-exporter-otlp-proto-http==1.45.3
+opentelemetry-instrumentation-fastapi==0.66b3
+opentelemetry-instrumentation-logging==0.66b3

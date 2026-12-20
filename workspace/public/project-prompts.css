@@ -1,0 +1,71 @@
+.projectPromptEditor{--pe-ink:#243c32;--pe-muted:#64776c;--pe-line:#d5e1d8;--pe-green:#356b4b;--pe-soft:#f3f7f4;margin:0 0 0 auto;width:min(660px,100vw);height:100dvh;max-height:100dvh;max-width:100vw;box-sizing:border-box;border:0;border-left:1px solid var(--pe-line);padding:0;overflow:hidden;background:#fff;color:var(--pe-ink);font-family:"Segoe UI",Arial,sans-serif;font-size:14px;line-height:1.5}
+.projectPromptEditor[open]{display:flex;flex-direction:column}
+.projectPromptEditor::backdrop{background:rgb(24 44 33 / .24)}
+.projectPromptEditor>header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;border-bottom:1px solid var(--pe-line)}
+.projectPromptEditor h2{margin:0;font-size:20px;font-weight:650;letter-spacing:-.3px;line-height:1.25}
+.projectPromptEditor>header p{margin:3px 0 0;color:var(--pe-muted);font-size:13px}
+.projectPromptEditor button{font:inherit;cursor:pointer;border:1px solid var(--pe-line);border-radius:6px;padding:8px 13px;background:#fff;color:var(--pe-ink);line-height:1.4}
+.projectPromptEditor button:hover:not(:disabled){background:var(--pe-soft);border-color:#9bb5a4}
+.projectPromptEditor button:disabled{opacity:.45;cursor:default}
+.projectPromptEditor [data-close]{font-size:25px;line-height:1;width:36px;height:36px;padding:0;border:0;background:transparent}
+.projectPromptEditor [data-content]{min-height:0;flex:1;display:flex;flex-direction:column}
+.projectPromptEditor .promptEditorScroll{flex:1;min-height:0;overflow:auto;padding:18px 24px;overscroll-behavior:contain;scrollbar-gutter:stable}
+.projectPromptEditor label{display:block;font-size:13px;font-weight:600;margin:0 0 5px}
+.projectPromptEditor select,.projectPromptEditor input,.projectPromptEditor textarea{box-sizing:border-box;max-width:100%;font:inherit;color:var(--pe-ink);border:1px solid var(--pe-line);border-radius:6px;background:#fff}
+.projectPromptEditor select,.projectPromptEditor input{width:100%;padding:7px 10px;min-height:36px}
+.projectPromptEditor select{font-weight:600}
+.projectPromptEditor .promptDescription{margin:7px 0 0;color:var(--pe-muted);font-size:13px;max-width:66ch}
+.projectPromptEditor .promptRevision{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--pe-muted);margin:0}
+.projectPromptEditor .promptState{border-radius:4px;background:var(--pe-soft);padding:3px 8px;color:var(--pe-green);font-weight:600}
+.projectPromptEditor .promptState[data-state=draft]{background:#f5f0dd;color:#746025}
+.projectPromptEditor .promptWritingHeading{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+.projectPromptEditor .promptWritingHeading label{margin:0}
+.projectPromptEditor [data-count]{font-size:12px;color:var(--pe-muted);font-variant-numeric:tabular-nums}
+.projectPromptEditor textarea[data-instructions]{display:block;width:100%;min-height:200px;height:auto;max-height:52dvh;field-sizing:content;resize:vertical;padding:12px 14px;line-height:1.6;font-size:14px;border-color:#b9ccbe;border-radius:6px;tab-size:2}
+.projectPromptEditor .promptHelp{font-size:12px;line-height:1.5;color:var(--pe-muted);margin:7px 0 14px;max-width:68ch}
+.projectPromptEditor .promptPreviewTarget{max-width:280px;margin-bottom:14px}
+.projectPromptEditor .promptPreviewTarget input{margin-top:5px;font-weight:400}
+.projectPromptEditor .promptNotice{padding:10px 12px;background:var(--pe-soft);border-left:3px solid #a5baa9;border-radius:0 6px 6px 0;font-size:13px;margin:0 0 14px}
+.projectPromptEditor .promptMore{border-top:1px solid var(--pe-line);margin:0;padding-top:10px}
+.projectPromptEditor summary{cursor:pointer;font-size:13px;font-weight:600;padding:4px 0;color:var(--pe-muted)}
+.projectPromptEditor .promptMoreContent{padding:4px 0}
+.projectPromptEditor .promptOption{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.projectPromptEditor .promptOption+.promptOption{border-top:1px solid var(--pe-line)}
+.projectPromptEditor .promptOption strong{font-size:13px;font-weight:600}
+.projectPromptEditor .promptOption p{margin:4px 0 0;max-width:45ch}
+.projectPromptEditor .promptOption button{flex:none;font-size:12px}
+@media(max-width:450px){.projectPromptEditor .promptOption{align-items:flex-start;gap:12px}.projectPromptEditor .promptOption button{max-width:110px}}
+.projectPromptEditor .promptMoreContent>label{margin-top:20px}
+.projectPromptEditor .promptMoreContent details{margin:16px 0;border-top:1px solid var(--pe-line);padding-top:12px}
+.projectPromptEditor .promptMoreContent details label{margin-top:14px}
+.projectPromptEditor .promptMoreContent p,.projectPromptEditor .promptMoreContent li{font-size:13px;color:var(--pe-muted)}
+.projectPromptEditor .promptSecondaryActions{display:flex;flex-wrap:wrap;gap:8px}
+.projectPromptEditor .promptSecondaryActions button{font-size:12px;padding:7px 10px}
+.projectPromptEditor .promptCheckbox{display:flex;align-items:center;gap:8px;font-weight:400}
+.projectPromptEditor .promptCheckbox input{width:16px;min-height:16px;flex:none;margin:0;accent-color:var(--pe-green)}
+.projectPromptEditor pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 Consolas,monospace;background:var(--pe-soft);padding:14px;border-radius:6px}
+.projectPromptEditor .promptEditorFooter{flex:none;background:#fff;border-top:1px solid var(--pe-line);padding:12px 24px;display:flex;align-items:center;gap:16px}
+.projectPromptEditor [data-status]{font-size:12px;color:var(--pe-muted);margin:0;min-height:18px;flex:1;line-height:1.4;overflow-wrap:anywhere}
+.projectPromptEditor .promptActions{display:flex;gap:6px;justify-content:flex-end;flex:none}
+.projectPromptEditor .promptActions button{min-height:36px;padding:7px 12px}
+.projectPromptEditor button.promptActivate{background:var(--pe-green);color:#fff;border-color:var(--pe-green)}
+.projectPromptEditor button.promptActivate:hover:not(:disabled){background:#28573c}
+.projectPromptEditor :is(button,input,select,textarea,summary):focus-visible{outline:2px solid var(--pe-green);outline-offset:3px}
+.projectPromptEditor textarea[data-instructions]:focus-visible{outline-offset:2px}
+.agentPicker .promptEditButton{font-size:12px}.agentPicker [data-prompt-model-notice]{grid-column:1/-1;font-size:12px}
+@media(max-width:600px){.projectPromptEditor>header{padding:14px 16px}.projectPromptEditor .promptEditorScroll{padding:16px}.projectPromptEditor .promptEditorFooter{padding:12px 16px;display:block}.projectPromptEditor textarea[data-instructions]{padding:12px;min-height:180px;height:auto;max-height:48dvh}.projectPromptEditor .promptActions button{flex:1;padding-inline:8px}.projectPromptEditor .promptRevision{gap:6px;margin:0}.projectPromptEditor [data-status]{margin-bottom:8px}.projectPromptEditor .promptActions{width:100%}}
+@media(prefers-reduced-motion:reduce){.projectPromptEditor *{scroll-behavior:auto;transition:none;animation:none}}
+
+.projectPromptEditor .promptSelection{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;margin-bottom:18px;align-items:center}
+.projectPromptEditor .promptSelection h3{grid-column:1;grid-row:1;font-size:15px;font-weight:600;margin:0;line-height:1.4}
+.projectPromptEditor .promptRevision{grid-column:2;grid-row:1}
+.projectPromptEditor .promptRevision>span+span{display:none}
+.projectPromptEditor .promptDescription{grid-column:1/-1}
+.projectPromptEditor .promptNotice p{margin:0 0 8px}
+
+.projectPromptEditor .promptSections{display:flex;flex:none;gap:4px;padding:0 20px;border-bottom:1px solid var(--pe-line);overflow-x:auto;scrollbar-width:thin}
+.projectPromptEditor .promptSections button{flex:none;white-space:nowrap;border:0;border-bottom:2px solid transparent;border-radius:0;padding:12px 10px;font-size:13px;color:var(--pe-muted);background:transparent}
+.projectPromptEditor .promptSections button[aria-pressed=true]{color:var(--pe-green);border-bottom-color:var(--pe-green);font-weight:600}
+.projectPromptEditor .promptSections button:hover:not(:disabled){background:var(--pe-soft)}
+.projectPromptEditor .promptSections button:focus-visible{outline-offset:-3px}
+@media(max-width:600px){.projectPromptEditor .promptSections{padding-inline:6px}.projectPromptEditor .promptSections button{padding:11px 10px}}

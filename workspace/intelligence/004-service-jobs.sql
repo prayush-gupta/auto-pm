@@ -1,0 +1,4 @@
+BEGIN;
+ALTER TABLE rag.jobs ALTER COLUMN session_id DROP NOT NULL;
+ALTER TABLE rag.jobs ADD COLUMN IF NOT EXISTS authority jsonb;
+COMMIT;

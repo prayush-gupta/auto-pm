@@ -1,0 +1,27 @@
+[
+  {
+    "relation": "pm_reporting.current_data",
+    "projectColumn": "project_id",
+    "access": "all project members; dedicated refresh worker"
+  },
+  {
+    "relation": "pm_reporting.reports",
+    "projectColumn": "project_id",
+    "access": "all project members"
+  },
+  {
+    "relation": "pm_reporting.checkpoints",
+    "projectColumn": "project_id",
+    "access": "all project members; immutable"
+  },
+  {
+    "relation": "pm_reporting.publications",
+    "projectColumn": "project_id",
+    "access": "all project members"
+  },
+  {
+    "relation": "pm_reporting.operations",
+    "projectColumn": "project_id",
+    "access": "project members; sync-only refresh role"
+  }
+]

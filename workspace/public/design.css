@@ -1,0 +1,1075 @@
+/* Workspace surfaces. Live Execution retains the original cascade. */
+.modelRetryDialog {width:min(620px,94vw);max-height:90vh;box-sizing:border-box;padding:22px;border:1px solid var(--edge);overflow:auto}
+.modelRetryDialog header,.modelRetryDialog footer {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.modelRetryDialog h2 {margin:0}
+.modelRetryDialog label {display:grid;gap:6px;margin:14px 0}
+.modelRetryDialog fieldset {min-width:0;border:1px solid var(--edge);border-radius:10px;padding:0 14px}
+.modelRetryDialog select,.modelRetryDialog textarea {width:100%;box-sizing:border-box;min-width:0}
+.modelRetryDialog select[size] {height:10.5em;padding:4px;background-image:none}
+.modelRetryDialog option {padding:7px}
+.modelRetryDialog p {overflow-wrap:anywhere;font-size:14px}
+.modelRetryDialog [hidden] {display:none!important}
+.modelRetryDialog [name=retryInput] {font:13px/1.5 monospace;resize:vertical;min-height:12em}
+.modelRetryDialog footer {margin-top:14px}
+dialog .retrySections .retryTabs {display:none}
+.modelRetryDialog:has(.retrySections) form {margin:0;padding:0;gap:0}
+.modelRetryDialog:has(.retrySections) h2 {overflow-wrap:anywhere}
+.modelRetryDialog:has(.retrySections) select {height:38px;padding-block:5px}
+.modelRetryDialog:has(.retrySections) footer {justify-content:flex-end}
+dialog:has(.retrySections) {width:min(1120px,96vw);max-width:96vw;max-height:94dvh;box-sizing:border-box;overflow:auto;padding:18px 22px;color:var(--ink,#172438);background:var(--surface,#fff)}
+.modelRetryDialog .retryReason {margin:8px 0;color:var(--sub);font-size:14px}
+.modelRetryDialog .retryReason summary {cursor:pointer}
+.modelRetryDialog:has([data-mode=edit]:not([hidden]) .retrySections) fieldset {display:grid;grid-template-columns:1fr 1fr;gap:0 16px;border:none;padding:0}
+.modelRetryDialog:has(.retrySections) :is(legend,[data-mode=edit],label:has([name=feedback]:disabled),button:disabled[value=assumptions]) {grid-column:1/-1}
+.modelRetryDialog:has(.retrySections) :is(legend,label:has([name=feedback]:disabled),button:disabled[value=assumptions],[data-mode=edit]>p) {display:none}
+.modelRetryDialog:has(.retrySections) label {margin:5px 0;font-size:13px}
+.modelRetryDialog:has(.retrySections) [data-mode=model] p {margin:0;font-size:12px}
+.modelRetryDialog:has(.retrySections) footer {position:sticky;bottom:-18px;background:var(--surface,#fff);padding:10px 0;margin:0;z-index:2}
+dialog .retrySections {--line:var(--edge,#cfdad8);--blue:var(--accent,#136759);--muted:var(--sub,#50615f);--pale:var(--soft,#edf3f2);min-width:0;font:14px/1.45 system-ui,sans-serif;margin:8px 0}
+dialog .retrySections [hidden],.retrySections p:empty {display:none!important}
+.retrySections .retryBudget {border-radius:10px;background:var(--pale);margin-bottom:12px;padding:10px 14px;font-variant-numeric:tabular-nums}
+.retrySections .retryBudget p {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin:0;font-size:13px}
+.retrySections .retryBudget br {display:none}
+.retrySections progress {display:block;height:9px;margin-top:6px}
+.retrySections [data-over=true] strong:last-child,.retrySections [role=alert] {color:var(--danger,#ac3434)}
+.retryPanes {display:grid;grid-template-columns:40% 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;height:clamp(285px,calc(94dvh - 385px),720px)}
+.retryPanes>div {min-width:0;min-height:0;display:flex;flex-direction:column;padding:0;margin:0;background:transparent}
+.retryPanes>div+div {border-left:1px solid var(--line)}
+.retrySections .retryBar {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--pale)}
+dialog .retrySections button {background:transparent;border:0;box-shadow:none;color:var(--blue);font:600 13px/1.4 system-ui;padding:5px 7px;min-height:0;cursor:pointer;margin:0}
+dialog .retrySections button:hover {text-decoration:underline}
+dialog .retrySections input[type=search] {width:calc(100% - 20px);margin:10px;padding:9px 12px;font-size:14px;box-sizing:border-box;border:1px solid var(--line);border-radius:7px}
+.retryTree,.retryReader {flex:1;overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-gutter:stable;overflow-wrap:anywhere}
+.retryTree {padding:0 6px 12px 10px}
+.retryTree details {padding-left:12px;border-left:1px solid var(--line);margin-left:13px}
+.retryTree summary {cursor:pointer;font-size:12px;color:var(--blue);padding:0 0 7px}
+.retryTree .retryLine {display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:5px;border-top:1px solid var(--line);padding:7px 3px}
+dialog .retrySections .retryLine label {display:contents}
+dialog .retrySections .retryLine input {width:17px;height:17px;margin:0;accent-color:var(--blue);cursor:pointer}
+.retryLine label small {grid-column:3;grid-row:1;color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}
+dialog .retrySections .retryJump {grid-column:2;grid-row:1;text-align:left;color:inherit;padding:3px;min-width:0;font-size:14px}
+.retryJump span,.retryJump small {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.retryJump small {color:var(--muted);font-weight:400;font-size:12px}
+.retryJump:disabled {text-decoration:line-through;opacity:.6}
+.retryLine:hover,.retryReader .reading {background:var(--pale)}
+.retryReader {padding:8px 18px 24px}
+.retryReader div {padding:6px 0 6px 12px;border-left:2px solid var(--line);margin:6px 0}
+.retryReader div.reading {border-color:var(--blue)}
+.retryReader strong {color:var(--blue);font:600 14px/1.5 system-ui}
+.retryReader strong small {margin-left:8px;color:var(--muted)}
+dialog .retryReader p {white-space:pre-wrap;margin:4px 0 0;line-height:1.65;font-size:15px;color:inherit}
+dialog .retrySections textarea {flex:1;resize:none;margin:0;padding:16px;font:14px/1.6 monospace;border:none;min-height:0;width:100%;box-sizing:border-box}
+.retryHint {display:block;color:var(--muted);margin:8px 0}
+@media(max-width:740px){
+ dialog:has(.retrySections) {padding:12px;width:98vw;max-width:98vw}
+ .retryPanes {grid-template-columns:100%;height:auto}
+ dialog .retrySections .retryTabs {display:flex;gap:4px;margin-bottom:6px}
+ dialog .retryTabs button {flex:1;padding:7px}
+ dialog .retryTabs button[aria-pressed=true] {background:var(--blue);color:var(--on,#fff);border-radius:6px}
+ .retrySections[data-reading=true] .retryPanes>div:first-child,.retrySections[data-reading=false] .retryPanes>div+div {display:none}
+ .retryPanes>div {height:clamp(245px,calc(94dvh - 455px),560px)}
+ .retryPanes>div:first-child .retryBar button {display:none}
+ dialog .retryTabs .mobileReset {flex:1.8}
+ .modelRetryDialog:has(.retrySections) h2 {font-size:17px}
+ .modelRetryDialog:has(.retrySections) [data-call-retry]>label,.modelRetryDialog:has(.retrySections) [data-mode=model] label {grid-template-columns:90px minmax(0,1fr);align-items:center}
+ .modelRetryDialog:has(.retrySections) select {font-size:13px}
+ .retrySections .retryBar {padding:6px 8px;font-size:13px}
+ .retryPanes>div+div {border-left:0;border-top:1px solid var(--line)}
+ .modelRetryDialog:has(.retrySections) footer {bottom:-12px}
+ .modelRetryDialog:has([data-mode=edit]:not([hidden]) .retrySections) fieldset {grid-template-columns:100%}
+ .retrySections .retryBudget {position:sticky;top:-12px;z-index:2}
+}
+html {
+  --paper:#f6f8fb; --surface:#fff; --soft:#edf2f8; --ink:#172438; --sub:#52637b;
+  --edge:#d9e1eb; --accent:#2456be; --tint:#e6efff; --on:#fff; --danger:#ac3434;
+  --radius:12px; --title: "Segoe UI",system-ui,sans-serif;
+}
+html[data-theme=editorial] {
+  --paper:#f8f5ee; --surface:#fffdf8; --soft:#f2ece1; --ink:#322a23; --sub:#6b5a4b;
+  --edge:#ded4c3; --accent:#944426; --tint:#f6e6d9; --danger:#9b2525;
+  --radius:6px; --title:Georgia,serif;
+}
+html[data-theme=console] {
+  color-scheme:dark;
+  --paper:#10151b; --surface:#19212b; --soft:#212c38; --ink:#eef3f7; --sub:#afbed0;
+  --edge:#384758; --accent:#6de2c6; --tint:#193d3b; --on:#10231f; --danger:#ff9999;
+  --radius:5px; --title:Consolas,monospace;
+}
+.skipContent:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.featureFilter[hidden],.is-collapsed .featureFilter,.directoryRow[hidden],.directoryNav[hidden],.directoryTools [hidden],#openAppearance[hidden]{display:none!important}
+@scope (html) to (.liveDesk) {
+  :scope,body {background:var(--paper);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif}
+  body {font-size:15px;line-height:1.5}
+  :focus-visible {outline:3px solid var(--accent)!important;outline-offset:3px}
+  ::selection {background:var(--accent);color:var(--on)}
+  body main.shell {margin-block:0;padding-inline:clamp(16px,3vw,48px)}
+  #crumb {color:var(--sub);font-size:13px;margin-bottom:6px;overflow-wrap:anywhere}
+  #crumb details {margin-block:6px}
+  #crumb pre {background:var(--surface);padding:16px;border:1px solid var(--edge);border-radius:var(--radius)}
+  main h1,#title {font:650 clamp(26px,2.4vw,36px)/1.2 var(--title);letter-spacing:-.035em;color:var(--ink);overflow-wrap:anywhere}
+  h2,#body .settingsPageHeader h2 {font:600 21px/1.3 var(--title);color:var(--ink);letter-spacing:-.025em}
+  #body h3 {color:var(--ink);font-size:16px}
+  #body a:not(.tab),#crumb a,main>a {color:var(--accent);text-underline-offset:3px}
+  #body :is(.muted,small,.settingsPageHeader p),.directoryResult {color:var(--sub)}
+  #applicationSidebar.sidebar {background:var(--surface);border-right:1px solid var(--edge);color:var(--ink)}
+  #applicationSidebar .sidebar-header {border-color:var(--edge)}
+  #applicationSidebar #brand {font:700 16px var(--title);color:var(--ink);letter-spacing:.02em}
+  #applicationSidebar:not(.is-collapsed) #brand::before {
+    content:"";display:inline-block;vertical-align:-4px;width:22px;height:20px;margin-right:10px;
+    background:linear-gradient(115deg,transparent 22%,var(--accent) 23% 42%,transparent 43% 53%,var(--accent) 54% 73%,transparent 74%);
+  }
+  #applicationSidebar :is(#railNavigation>a,#railSettings,#railProjectName[href],.project-row a) {background:transparent;color:var(--ink);border:0;border-radius:8px;box-shadow:none;font-size:14px}
+  #applicationSidebar #railNavigation>a svg {color:inherit;background:none;border:0;padding:0;width:17px;height:17px}
+  #applicationSidebar :is(#railNavigation>a,#railSettings,#railProjectName[href],.project-row a):is(:hover,[aria-current=page],.selected) {background:var(--tint);color:var(--accent)}
+  #applicationSidebar :is(.sidebar-footer,.section-toggle,.section-title,.account-name,.empty-state) {color:var(--sub);border-color:var(--edge)}
+  #applicationSidebar .section-title {font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+  #applicationSidebar .section-count {background:var(--soft);color:var(--sub)}
+  #applicationSidebar .featureFilter {width:calc(100% - 20px);margin:10px;padding:8px 10px;font-size:13px;background:var(--paper)}
+  #applicationSidebar .project-row[hidden] {display:none}
+  main :is(input:not([type=checkbox],[type=radio],[type=range],[type=file]),select,textarea),#applicationSidebar .featureFilter,dialog :is(input,select,textarea) {
+    background-color:var(--surface);color:var(--ink);border:1px solid var(--edge);border-radius:8px;accent-color:var(--accent);max-width:100%;
+  }
+  input::placeholder,textarea::placeholder {color:var(--sub)}
+  input,progress {accent-color:var(--accent)}
+  #body button.primary,button.primary,#openAppearance,#body .sendChat {background:var(--accent);color:var(--on);border:1px solid transparent;border-radius:8px;font-weight:600;padding:10px 16px}
+  #body button.primary:hover,#openAppearance:hover {filter:brightness(.91)}
+  #body button:disabled {cursor:not-allowed;opacity:.62}
+  #sections:not(:empty),.directoryNav:not([hidden]),#body .subtabs {display:flex;flex-wrap:wrap;align-items:center;gap:4px;border-bottom:1px solid var(--edge);margin:12px 0 22px;padding-bottom:8px}
+  #sections .tab,#body .directoryNav button,#body .subtabs :is(button,a) {background:transparent;border:0;border-radius:7px;color:var(--sub);font:600 14px "Segoe UI",sans-serif;padding:9px 12px;box-shadow:none;text-decoration:none}
+  #sections .tab:is(:hover,.active),#body .directoryNav button:is(:hover,[aria-pressed=true]),#body .subtabs :is(button,a):is(:hover,.active) {background:var(--tint);color:var(--accent)}
+  #body>section,#body [data-view]>section,.directoryRows,#body .settingsGroup,#body #dashboardActivity>section,#body .metrics>div,body>main:not(.shell)>section {
+    background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius);color:var(--ink);box-shadow:0 2px 4px #10203804;
+  }
+  #body [data-view]>section,body>main:not(.shell)>section {padding:clamp(16px,2.5vw,32px)}
+  #body [data-view] {min-width:0}
+  .directoryTools {display:flex;align-items:center;gap:10px;margin:20px 0;flex-wrap:wrap}
+  #body .directoryTools :is(input,select,button) {margin:0;min-height:42px;width:auto;font-size:14px;padding:9px 14px}
+  #body .directoryTools input {flex:1 1 200px;max-width:440px;min-width:0}
+  #body .directoryTools button {margin-left:auto}
+  .directoryRow {padding:16px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .directoryRow+.directoryRow {border-top:1px solid var(--edge)}
+  .directoryRow:hover {background:var(--soft)}
+  #body .directoryRow>a {display:flex;align-items:center;gap:14px;flex:1 1 180px;min-width:0;font-weight:600;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+  #body .directoryRow>a:hover {color:var(--accent)}
+  .directoryRow>a span {display:grid;place-items:center;flex:0 0 38px;height:38px;color:var(--accent);background:var(--tint);border-radius:10px;font:600 18px var(--title);text-transform:uppercase}
+  .directoryRow small {font-variant-numeric:tabular-nums}
+  .directoryRow details {margin:0;font-size:14px}
+  .directoryRow details[open] {width:100%}
+  #body [data-hierarchy^=archive] button {color:var(--danger);background:var(--surface);border-color:currentColor}
+  #body [data-hierarchy] fieldset {display:grid;gap:16px;min-width:0;border:0;padding:0;margin:0;grid-template-columns:minmax(0,1fr)}
+  #body [data-hierarchy] button {justify-self:start}
+  #body [data-hierarchy] summary {padding:12px 0;color:var(--accent)}
+  .directoryResult,.backProjects {font-size:13px}
+  #body .firstRun {text-align:center;padding-block:56px;background:radial-gradient(ellipse at top,var(--tint),var(--surface) 68%)}
+  .firstRun p {max-width:48ch;margin:8px auto;color:var(--sub)}
+  #body .settingsWorkspace {--settings-ink:var(--ink);--settings-muted:var(--sub);--settings-accent:var(--accent);--settings-line:var(--edge)}
+  #body .settingsRefreshBar {background:var(--soft);color:var(--sub);border-radius:var(--radius);border:0;padding:12px 16px}
+  #appSettingsControls {min-width:0}
+  #body .settingsRow {border-color:var(--edge)}
+  #body .settingsGroup {padding:18px}
+  #body [data-tool-setup]>header {background:var(--tint);padding:22px;border-radius:var(--radius);margin-bottom:16px}
+  #body [data-tool-setup] .setupState {background:var(--soft);color:var(--sub)}
+  #body [data-tool-setup] fieldset {min-width:0}
+  #body .chatBar,dialog,.wpDrawer,#dashboardActivity {background:var(--surface);color:var(--ink);border-color:var(--edge)}
+  #body .composeRow textarea {border:0}
+  #body .composeRow .sendChat {padding:7px}
+  dialog {border-radius:var(--radius);box-shadow:0 18px 64px #09132530}
+  dialog::backdrop {background:#0b162567}
+  dialog.wpDrawer {border-radius:var(--radius) 0 0 var(--radius);padding:24px}
+  #body #dashboardActivity h2 {font-size:17px}
+  #body .projectEvent {border-color:var(--edge)}
+  #body th {background:var(--soft);color:var(--sub);font-size:13px}
+  #body :is(td,th) {border-color:var(--edge);font-variant-numeric:tabular-nums}
+  .themeDialog {width:min(540px,94vw);padding:24px;border:1px solid var(--edge)}
+  .themeDialog .appearance {background:none;color:var(--ink);margin:0;padding:0;border:0;box-shadow:none}
+  .themeDialog form {text-align:right;margin-top:16px}
+  .palettes {display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:10px;margin:18px 0}
+  .themeDialog .palettes button {padding:12px 8px;border:2px solid var(--edge);background:var(--surface);color:var(--ink);border-radius:10px}
+  .themeDialog button[aria-pressed=true] {border-color:var(--accent);color:var(--accent);background:var(--tint)}
+  .palettes span {display:flex;height:38px;overflow:hidden;border-radius:6px;margin-bottom:10px}
+  .palettes i {flex:1;background:#2456be}
+  .palettes i:first-child {background:#172438}.palettes i:last-child {background:#e6efff}
+  [data-palette=console] i {background:#6de2c6}
+  [data-palette=console] i:first-child {background:#10151b}[data-palette=console] i:last-child {background:#384758}
+  [data-palette=editorial] i {background:#944426}
+  [data-palette=editorial] i:first-child {background:#322a23}[data-palette=editorial] i:last-child {background:#f2ece1}
+  @media(min-width:1100px){
+    #body #appSettingsControls {display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:start}
+    #body #appSettingsControls>.subtabs {display:grid;align-self:start;align-content:start;position:sticky;top:16px;max-height:90vh;overflow:auto;border:0;margin:0}
+    #body #appSettingsControls>.subtabs>* {text-align:left}
+  }
+  @media(max-width:700px){
+    .directoryRow {padding:14px}
+    #body .directoryTools input {max-width:none;flex-basis:100%}
+    #sections:not(:empty),#body .directoryNav:not([hidden]) {flex-wrap:nowrap;overflow:auto}
+    #sections .tab,#body .directoryNav button {flex:none}
+    #body .settingsGroup {padding:12px}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .directoryRows,.themeDialog[open],#body [data-view]:not([hidden])>section {animation:revealPanel .18s ease-out}
+    button,a {transition:background-color .14s,color .14s}
+  }
+}
+@keyframes revealPanel {from{opacity:.55;transform:translateY(4px)}}
+@scope (html) to (.liveDesk) {
+  #applicationSidebar:not(.is-collapsed) #railNavigation>a.is-new-project {justify-content:flex-start;gap:12px}
+  #applicationSidebar #railNavigation>a.is-new-project>svg {order:0}
+  #applicationSidebar .project-section,#applicationSidebar .sidebar-footer,#applicationSidebar .project-row {background:var(--surface);border-color:var(--edge)}
+  #applicationSidebar .project-section summary {background:var(--soft)}
+  #applicationSidebar #toggleRail {color:var(--sub)}
+  #body .directoryNav button[hidden] {display:none}
+  #body button.returnList {background:none;color:var(--accent);padding:8px 0;border:none;font-size:14px}
+  .startSteps {display:flex;flex-wrap:wrap;gap:14px 26px;list-style:none;counter-reset:setup;padding:0;margin:20px 0 0;justify-content:center}
+  .startSteps li {counter-increment:setup;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+  .startSteps li::before {content:counter(setup);background:var(--accent);color:var(--on);border-radius:50%;width:26px;height:26px;display:grid;place-items:center}
+  #body #appSettingsControls>.subtabs :is(button,a) {color:var(--sub);background:none;font-size:14px;padding:9px 12px}
+  #body #appSettingsControls>.subtabs :is(button,a):is(.active,:hover) {color:var(--accent);background:var(--tint)}
+  .settingsCategory {display:block;color:var(--sub);font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:650;padding:12px 12px 4px}
+  #body .settingsWorkspace :is(.settingsGroup,.settingsPage,.profileDefaultsSection) {color:var(--ink);border-color:var(--edge)}
+  #body .settingsRefreshBar button {background:var(--surface);color:var(--ink);border-color:var(--edge)}
+  #body .settingsWorkspace .settingsGroup {background:var(--surface)}
+  body:has(#login) .shell {max-width:520px}
+  #body:has(#login)>section,#body>form.settingsPage {padding:28px;background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius)}
+  #body:has(#login) button {width:100%;margin-top:18px}
+  #body>form.settingsPage {max-width:620px}
+  @media(max-width:1099px){.settingsCategory {flex-basis:100%}}
+}
+
+@scope (html) to (.liveDesk) {
+  #body .blankChat {max-width:580px;color:var(--sub);padding:24px 0}
+  #body .blankChat h2 {font-size:clamp(22px,2.4vw,32px);margin-bottom:8px}
+  #body .blankChat button,#body .activityToggle {background:var(--surface);color:var(--accent);border:1px solid var(--edge);border-radius:9px;font-size:14px;padding:10px 14px;margin:4px}
+  #body .blankChat button:hover,#body .activityToggle:hover {background:var(--tint)}
+  #body .activityToggle {display:block;margin:0 0 12px auto}
+  #body .dashboardLayout.focusContent {grid-template-columns:minmax(0,1fr)}
+  #body .focusContent :is(.dashboardDivider,#dashboardActivity) {display:none}
+  #body .chatActions {flex-wrap:wrap;gap:8px}
+  #body .chatActions button:not(.primary) {color:var(--sub)}
+  #body #appSettingsControls>.subtabs {gap:4px;grid-auto-rows:max-content}
+  #body .settingsWorkspace .settingsRefreshBar {flex-wrap:wrap}
+  #body .settingsWorkspace .settingsRefreshBar button {width:auto}
+  #body :is(.wpDrawer,#intakeSettingsPanel) .historyHead {background:var(--surface);border-bottom:1px solid var(--edge);padding-bottom:14px}
+  .panelResizeGrip:focus-visible {background:var(--accent)}
+  @media(max-width:700px){
+    #body .directoryNav:not([hidden]) {flex-wrap:wrap}
+    #body #appSettingsControls>.subtabs {display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;position:static}
+    #body #appSettingsControls>.subtabs>* {flex:none}
+    #body #appSettingsControls .settingsCategory {display:none}
+    #body .chatActions {gap:5px}
+  }
+}
+@scope (html) to (.liveDesk) {
+  :scope {--bg-canvas:var(--paper);--bg-surface:var(--surface);--bg-hover:var(--soft);--bg-selected:var(--tint);--text-primary:var(--ink);--text-row:var(--ink);--text-muted:var(--sub);--text-subtle:var(--sub);--border-subtle:var(--edge)}
+  #body :is(.executionProfilePanel,.planningSupport) {--pp-ink:var(--ink);--pp-muted:var(--sub);--pp-line:var(--edge);--pp-action:var(--accent)}
+  #body .enterpriseChat {--enterprise-accent:var(--accent);--enterprise-border:var(--edge);--enterprise-soft:var(--tint)}
+  #body .projectPromptEditor {--pe-ink:var(--ink);--pe-muted:var(--sub);--pe-line:var(--edge);--pe-soft:var(--soft);--pe-green:var(--accent)}
+  #body .storyExecution {--story-ink:var(--ink);--story-muted:var(--sub);--story-line:var(--edge);--story-blue:var(--accent)}
+  #body .connectionHealth {--health-ink:var(--ink);--health-muted:var(--sub);--health-border:var(--edge)}
+  #body .deliveryPlanReview {--dp-ink:var(--ink);--dp-muted:var(--sub);--dp-paper:var(--surface);--dp-canvas:var(--paper);--dp-action:var(--accent)}
+  #applicationSidebar .project-open-btn:has(.featureCaption) {height:auto;min-height:54px}
+  .featureCaption {display:grid;min-width:0;gap:2px;text-align:left}
+  .featureCaption>* {white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+  #applicationSidebar .featureCaption small {font-size:12px;color:var(--sub);padding:0}
+  #body .intakePanel section {background:var(--surface);color:var(--ink);border:1px solid var(--edge);border-radius:var(--radius)}
+  #body .settingsPicker {display:none}
+  @media(max-width:700px){
+    #body .settingsPicker {display:block;width:100%;margin:12px 0 20px;padding:12px}
+    #body .settingsPicker+.subtabs,#body #appSettingsControls>.settingsPicker+.subtabs {display:none}
+    #body .settingsRefreshBar {display:flex;gap:6px}
+    #body .settingsRefreshBar p:empty {display:none}
+  }
+}
+/* Route and action hierarchy */
+@scope (html) to (.liveDesk) {
+  #featureJump {display:none}
+  #sections a.tab[href],#sections a.tab[href]:visited {color:var(--sub);background:none;border:0;box-shadow:none;border-radius:7px}
+  #sections a.tab[href]:is(.active,:hover,:focus-visible) {color:var(--accent);background:var(--tint)}
+  #sections a.tab[href$="/live-execution"]::before {content:"";display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-2px;background:currentColor;clip-path:polygon(0 48%,22% 48%,37% 4%,61% 75%,74% 48%,100% 48%,100% 61%,81% 61%,59% 100%,37% 36%,31% 61%,0 61%)}
+  #sections a.tab[href$="/settings"] {margin-left:auto}
+  #body #resetChat {color:var(--danger);border-left:1px solid var(--edge);padding-left:14px}
+  #body .chatActions {align-items:center}
+  #body .chatActions button {min-height:36px}
+  #body .chatActions button.primary {padding:8px 12px}
+  #body .chatActions #openProject {color:var(--accent);background:var(--tint)}
+  #body #transcript {scroll-padding-block:20px}
+  #body .composeRow :is(button,svg) {color:var(--sub)}
+  #body .composeRow button.sendChat svg {color:var(--on)}
+  #body .workPackagesPage .planningSteps {display:flex;gap:6px;flex-wrap:wrap;border:0;padding:5px;background:var(--soft);border-radius:10px}
+  #body .workPackagesPage .planningSteps li {background:none;flex:1 1 130px;box-shadow:none;border:none;padding:0}
+  #body .workPackagesPage .planningSteps li a {background:none;color:var(--sub);display:flex;align-items:center;justify-content:center;border:0;box-shadow:none;width:100%;padding:9px;line-height:1.35}
+  #body .workPackagesPage .planningSteps li a[aria-current] {background:var(--accent);color:var(--on)}
+  #body .workPackagesPage .planningSteps li a:not([aria-current]):hover {background:var(--surface);color:var(--accent)}
+  #body .activityLogFilters {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:12px;align-items:end}
+  #body .activityLogFilters label {min-width:0}
+  #body .activityLogFilters :is(select,input) {width:100%;min-height:40px;margin-bottom:0}
+  #body .projectEvent summary {min-height:44px;align-items:center}
+  #body .projectEvent time {color:var(--sub)}
+  #body details>summary {cursor:pointer;text-underline-offset:3px}
+  #body details>summary:hover {color:var(--accent)}
+  #body .reportsHeading h2 {font:600 24px var(--title);letter-spacing:-.025em;margin:4px 0}
+  #body .reportsToolbar {display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+  #body .reportsToolbar button {min-height:38px}
+  #body .reportsToolbar [data-new] {background:var(--accent);color:var(--on);border:0}
+  #body .reportsToolbar label {flex:1 1 220px;min-width:0}
+  #body .reportsToolbar [data-freshness] {color:var(--sub)}
+  #body .settingsWorkspace :is(.settingsSaveBar p,.settingsFieldHint,.accessSearch,caption,.settingsPill) {color:var(--sub);opacity:1}
+  #body .settingsWorkspace .settingsPill {background:var(--soft)}
+  #body :is(.settingsSaveBar,.projectSettingsHeader) {border-color:var(--edge);background:var(--surface);color:var(--ink)}
+  #body .projectSettingsHeader {border-radius:var(--radius);padding:16px;gap:12px}
+  #body .projectSettingsHeader h2 {margin:0 0 4px}
+  #body .accessViewTabs {display:flex;gap:6px;flex-wrap:wrap}
+  #body .accessViewTabs button[aria-pressed=true] {background:var(--tint);color:var(--accent)}
+  #body .accessToolbar h2 {margin:0}
+  #applicationSidebar #railAccount,#applicationSidebar #railFooter {background:var(--surface)}
+  #applicationSidebar #account,#applicationSidebar #logout span,#applicationSidebar #logout {color:var(--sub);opacity:1}
+  main.shell #crumb,main.shell #crumb summary {color:var(--sub);opacity:1}
+  #body :is(.settingsRow,.settingsPageHeader,.projectSettingsHeader,.modelHeader,.activityLogFilters) :is(input,select) {min-width:0}
+  @media(max-width:900px){
+    main.shell #featureJump {display:block;width:100%;padding:11px 12px;margin:12px 0 18px;font-weight:600}
+    main.shell #featureJump+#sections {display:none}
+    #body .projectSettingsHeader {display:grid;grid-template-columns:minmax(0,1fr)}
+    #body .projectSettingsActions {flex-wrap:wrap}
+    #body .chatActions {justify-content:flex-start;gap:4px}
+    #body .activityLogFilters {grid-template-columns:repeat(2,minmax(0,1fr))}
+    #body .activityLogFilters label:first-child {grid-column:1/-1}
+    #body .activityLogFilters label:only-of-type {grid-column:auto}
+    #body .reportsToolbar button {flex:1 1 126px}
+    #body .reportsToolbar label {flex-basis:100%}
+    main.shell .projectHeadingActions:has(#stopProjectExecution:disabled) {flex-shrink:1}
+  }
+  @media(pointer:coarse){
+    #body :is(.subtabs,.directoryNav,.chatActions) button,#body .row button,#applicationSidebar .row-action-btn {min-height:42px}
+    #applicationSidebar .row-action-btn {opacity:1;visibility:visible}
+  }
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+}
+/* The monitoring surface stays dark in every theme. Original mode skips these rules. */
+html.updatedDesk .liveDesk {color-scheme:dark}
+html.updatedDesk .liveDesk .deskRailHeader button {min-width:34px;min-height:34px;font-size:22px}
+html.updatedDesk .liveDesk :is(button,a,input):focus-visible {outline:2px solid #7ddfff;outline-offset:2px}
+html.updatedDesk .liveDesk .deskRailHeader h3 {font-size:14px}
+html.updatedDesk .liveDesk .deskStages button {min-height:44px;text-align:left}
+html.updatedDesk .liveDesk .deskToolbar {gap:10px;padding:12px}
+html.updatedDesk .liveDesk .deskViews button {min-height:42px}
+html.updatedDesk .liveDesk :is(.deskToolbar,.deskStreamHeader) button {min-height:34px}
+@media(max-width:900px){
+  html.updatedDesk .liveDesk .deskToolbar {padding:10px;gap:6px}
+  html.updatedDesk .liveDesk .deskToolbar :is(button,label) {min-height:40px}
+  html.updatedDesk .liveDesk .deskViews {position:sticky;top:0;z-index:3;background:#090f1d;padding:7px}
+  html.updatedDesk .liveDesk .deskViews button {white-space:normal;line-height:1.25}
+}
+
+body:is(.planningApp,.integrationsApp) {background:var(--paper);color:var(--ink)}
+:is(.planningApp,.integrationsApp) :is(a,small) {color:var(--accent)}
+:is(.planningApp,.integrationsApp) :is(header,main) {padding:clamp(16px,3vw,32px);margin:auto;min-width:0}
+:is(.planningApp,.integrationsApp) :is(article,aside,section,form,details,#notice) {background:var(--surface);color:var(--ink);border-color:var(--edge);border-radius:var(--radius);overflow-wrap:anywhere}
+:is(.planningApp,.integrationsApp) :is(input,select,textarea,button) {max-width:100%;min-width:0;box-sizing:border-box;margin:4px 0;border-radius:8px;padding:10px 12px;border:1px solid var(--edge);background:var(--surface);color:var(--ink)}
+:is(.planningApp,.integrationsApp) button {background:var(--tint);color:var(--accent);font-weight:600;cursor:pointer}
+:is(.planningApp,.integrationsApp) button:hover {border-color:currentColor}
+:is(.planningApp,.integrationsApp) button:disabled {opacity:.65;cursor:not-allowed}
+.planningApp header {padding-bottom:0}
+.planningApp h1 {font:600 32px var(--title)}
+.planningApp nav {flex-wrap:wrap}
+.planningApp #notice:empty {display:none}
+.planningApp .warning {color:var(--danger)}
+.planningApp #panel {width:min(680px,100%);height:100dvh;z-index:5;overscroll-behavior:contain}
+.planningApp #panel #close {position:sticky;top:0}
+.planningApp:has(#panel:not([hidden])) {overflow:hidden}
+.integrationsApp #feature {width:100%;margin-top:8px}
+.integrationsApp details summary {cursor:pointer}
+
+html main.shell:has(.settingsWorkspace) #crumb,
+html #body :is(.settingsMaintenance p,.accessEmpty,.supportNetworkEmpty p,.planningSupport header p,[data-support-reference] p) {color:var(--sub)}
+html #body .modelHeader #saveSettings {background:var(--accent);color:var(--on)}
+html #body .modelHeader #saveSettings:disabled {color:var(--sub);background:var(--soft);opacity:1}
+#body .enterpriseChat .blankChat button {max-width:100%}
+#body .planningSupport .supportNav button:focus-visible {outline-offset:-3px}
+#body .foundationSteps .foundationStepButton:focus-visible {outline-offset:-3px}
+#body :is(.foundationSteps,.foundationStagePanel,.foundationAssumptionsSection) {border-color:var(--edge)}
+#body .foundationSteps .foundationStepButton {min-height:44px}
+#body .foundationSteps [aria-current=step] .foundationStepButton {background:var(--tint);color:var(--accent);border-color:var(--accent)}
+#body .foundationAssumptions>li {padding-block:12px;border-bottom:1px solid var(--edge)}
+#body .foundationAssumptions p {overflow-wrap:anywhere}
+@media(max-width:700px){
+ #body .foundationSteps {display:flex;max-width:100%;overflow:auto;scroll-snap-type:x proximity}
+ #body .foundationSteps>li {flex:0 0 145px;scroll-snap-align:start}
+ #body .foundationStagePanel {padding-inline:12px}
+ #body .settingsPage .settingsFields {grid-template-columns:minmax(0,1fr)}
+}
+
+.filterNotice:empty,.is-collapsed .filterNotice {display:none}
+#applicationSidebar .filterNotice:not(:empty) {color:var(--sub);padding:8px 12px}
+
+.liveDesk .deskFocusHeading {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.liveDesk .deskFocusHeading[hidden] {display:none}
+@scope (html) {
+  body:has(#signInForm,.setupOwner) {display:block;min-height:100dvh;background:radial-gradient(ellipse at top,var(--tint),var(--paper) 72%)}
+  body:has(#signInForm,.setupOwner) :is(#applicationSidebar,.mobile-topbar,#railBackdrop) {display:none}
+  body:has(#signInForm,.setupOwner) main.shell {width:min(100%,560px);max-width:none;margin-inline:auto;padding-top:clamp(32px,9vh,120px)}
+  body:has(#signInForm,.setupOwner) #crumb {font:700 15px var(--title);letter-spacing:.02em;color:var(--accent)}
+  body:has(#signInForm,.setupOwner) #crumb::before {content:"Auto-PM  /  "}
+  #body .setupOwner {margin:20px auto;padding:26px;gap:16px}
+  #body .setupOwner h2 {font:600 22px var(--title)}
+  #body .setupOwner button[type=submit] {background:var(--accent);color:var(--on);border:0;width:100%;padding:12px}
+  #body #signInForm {display:grid;gap:14px}
+  #body #signInForm input {padding:12px}
+  #body #signInForm button {margin:0}
+  #body [data-tool-setup] .settingsGroup+.settingsGroup {margin-top:16px}
+  #body [data-tool-setup] .startSteps {justify-content:flex-start}
+  #body [data-guidance-setup]>section {border-radius:var(--radius);background:var(--surface);border-color:var(--edge)}
+}
+
+html .workspaceConfirm {width:min(440px,92vw);padding:22px;border:1px solid var(--edge);background:var(--surface);color:var(--ink)}
+html .workspaceConfirm form>div {display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}
+html .workspaceConfirm button {min-height:40px;padding:8px 14px;background:var(--soft);color:var(--ink);border-radius:8px}
+html .workspaceConfirm button[type=submit] {background:var(--accent);color:var(--on)}
+.integrationsApp button[type=submit] {color:var(--on);background:var(--accent);margin-right:8px}
+.integrationsApp #connections li button {margin:8px 8px 0 0}
+.integrationsApp #form input:not([type=checkbox]),.integrationsApp #form select {width:100%}
+.integrationsApp #form input[type=checkbox] {width:auto}
+
+
+
+/* Keep the same gap in both regular and flex-column feature views. */
+main.shell:has(> #sections > .tab) {
+  --feature-row-gap: 12px;
+  & > #crumb, & > .projectHeading { margin-block: 0 var(--feature-row-gap); }
+  & > .projectHeading > #title { margin-block: 0; }
+  & > :is(#featureJump, #sections:not(:empty)) { margin-top: 0; }
+}
+
+#body .chatResearchPanel[hidden],#body .chatResearchPanel>div[hidden]{display:none}
+#body .composeRow button.deepResearchToggle {
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;
+ width:auto;height:34px;min-height:0;padding:0 10px;border-radius:18px;
+ border:1px solid var(--edge);background:transparent;color:var(--sub);
+ font:600 12px/1 system-ui;white-space:nowrap;align-self:flex-end;
+}
+#body .composeRow .deepResearchToggle i {
+ display:block;width:26px;height:16px;border-radius:10px;background:var(--sub);position:relative;
+}
+.deepResearchToggle i::after {
+ content:"";position:absolute;top:3px;left:3px;width:10px;height:10px;border-radius:50%;background:var(--surface);
+}
+#body .composeRow .deepResearchToggle[aria-checked=true]{background:var(--tint);color:var(--accent);border-color:var(--accent)}
+#body .composeRow .deepResearchToggle[aria-checked=true] i{background:var(--accent)}
+.deepResearchToggle[aria-checked=true] i::after{left:13px}
+#body .composeRow .deepResearchToggle:hover{border-color:var(--accent)}
+@media(max-width:680px){
+ #body .composeRow:has(.deepResearchToggle){flex-wrap:wrap}
+ #body .composeRow:has(.deepResearchToggle) textarea{flex:1 0 100%;order:-1}
+ #body .composeRow .deepResearchToggle{margin-left:auto;padding-inline:6px;gap:5px;font-size:11px}
+}
+
+/* Documentation navigation adapts to the space beside the progress panel. */
+html body main.shell #body .documentationToolbar {
+  container: doc-nav / inline-size;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+html body main.shell #body .documentationToolbar .documentationTabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: auto;
+  align-items: stretch;
+  flex: 1 1 640px;
+  min-width: 0;
+  gap: 6px;
+  padding: 5px;
+  margin: 0;
+  background: var(--soft);
+  border: 1px solid var(--edge);
+  border-radius: 13px;
+}
+html body main.shell #body .documentationTabs button[role=tab] {
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 10px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-shadow: none;
+}
+html body main.shell #body .documentationTabs button[role=tab]:hover {
+  background: var(--tint);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+html body main.shell #body .documentationTabs button[role=tab][aria-selected=true] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on);
+  box-shadow: 0 2px 4px #10255020;
+}
+html body main.shell #body .documentationTabs button[role=tab]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@container doc-nav (max-width: 660px) {
+  html body main.shell #body .documentationToolbar .documentationTabs {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+  html body main.shell #body .documentationTabs button[role=tab] {
+    min-height: 44px;
+    padding: 7px 4px;
+    font-size: 13px;
+  }
+}
+@container doc-nav (max-width: 475px) {
+  html body main.shell #body .documentationToolbar .documentationTabs {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+/* Platform settings. Keep the project settings picker independent. */
+#body .settingsWorkspace {min-width:0;overflow-wrap:anywhere}
+#body .settingsWorkspace #appSettingsControls {display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px;align-items:start;min-width:0}
+#body .settingsWorkspace #appSettingsControls>.subtabs {display:grid;gap:3px;align-content:start;position:sticky;top:12px;max-height:calc(100vh - 40px);overflow:auto;border:0;margin:0;padding:0}
+#body #appSettingsControls>.subtabs .settingsCategory {display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);padding:14px 10px 5px}
+#body #appSettingsControls>.subtabs a {text-align:left;white-space:normal;border-radius:8px;text-decoration:none;padding:8px 10px;color:var(--sub)}
+#body #appSettingsControls>.subtabs a[aria-current] {background:var(--tint);color:var(--accent);font-weight:650;box-shadow:inset 3px 0 var(--accent)}
+#body #appSettingsControls>.settingsPicker {display:none}
+#body #runtimeFields {border:none;padding:0;margin:0;min-width:0}
+#body #appSettingsControls :is(.settingsContent,.settingsPage,.settingsRow,.settingsGroup,.settingsRowControl,fieldset,select,input) {min-width:0;max-width:100%;box-sizing:border-box}
+#body #appSettingsControls .settingsCardGrid {grid-template-columns:minmax(0,1fr)}
+#body #appSettingsControls [hidden] {display:none!important}
+#body #appSettingsControls :focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+#body #appSettingsControls dialog.wpDrawer {max-width:min(40rem,96vw);max-height:96dvh;overflow:auto;padding:24px;box-sizing:border-box}
+#body #keyDrawer label {display:grid;gap:6px;margin:16px 0}
+#body #projectKeyList {overflow:auto}
+@media(max-width:900px){
+ #body .settingsWorkspace #appSettingsControls {grid-template-columns:minmax(0,1fr);gap:14px}
+ #body .settingsWorkspace #appSettingsControls>.subtabs {display:none}
+ #body #appSettingsControls>.settingsPicker {display:block;width:100%;padding:10px;margin:0}
+ #body #appSettingsControls :is(.settingsRow,.settingsFields,.settingsSaveBar,.settingsInlineAction) {grid-template-columns:minmax(0,1fr);flex-wrap:wrap}
+}
+
+@media(max-width:900px) {
+ #body .settingsWorkspace #appSettingsControls>div[id^="settings-"] {grid-column:1;grid-row:auto}
+}
+#body #appSettingsControls .settingsFieldHint {font-size:13px}
+#body #appSettingsControls .settingsRowInfo small {display:block;color:var(--sub);margin-top:4px}
+
+#body #appSettingsControls .healthFilters {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr))}
+#body #appSettingsControls .healthFilters button {min-width:0;padding:12px;gap:7px}
+#body #appSettingsControls .profileChoices {grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+#body #appSettingsControls .accessUserTable th {white-space:nowrap}
+#body .settingsWorkspace :is(.settingsRowInfo p,.settingsFieldHint,.settingsGroup small) {font-size:13px;line-height:1.55}
+
+#body #appSettingsControls #appSettingsSaveStatus:empty {display:none}
+#body #appSettingsControls .settingsSaveBar {flex-wrap:wrap}
+#body .settingsWorkspace .settingsRowInfo .settingsFieldHint {margin:4px 0 0}
+#body .settingsWorkspace .settingsRowControl input:not([type=checkbox],[type=radio]) {margin-top:0}
+#body .settingsWorkspace .settingsGroup a {display:inline-block;margin-bottom:10px}
+
+/* Shared destination layout, independent of the global project views. */
+#body #appSettingsControls {
+ --profile-margin:0;--pref-gap:16px;--pref-pad:clamp(16px,2vw,24px);
+ .prefColumn,.settingsContent,.settingsPage,#runtimeFields>div,.managerPanel {min-width:0}
+ .prefColumn,.settingsContent,.settingsPage,#runtimeFields>div,.managerPanel,.settingsForm {
+  display:flex;flex-direction:column;gap:24px;align-self:start;width:100%;box-sizing:border-box;
+ }
+ .settingsPage,.settingsContent,#runtimeFields>div,.settingsForm {
+  margin:0;padding:0;border:0;background:transparent;box-shadow:none;max-width:none;
+ }
+ .prefHeader {display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:0;margin:0;border:0;background:none}
+ .prefHeader h2 {font:650 22px/28px var(--title);letter-spacing:-.45px;color:var(--ink);margin:0 0 6px}
+ .prefHeader p,.settingsFieldHint,.prefCard p,.settingsSaveBar p {color:var(--sub);font-size:14px;line-height:1.5;margin:0}
+ :is(.prefActions,[role=status],.prefToolbar):empty {display:none}
+ .prefActions {min-width:fit-content;max-width:100%}
+ .settingsHeaderActions {flex:none;max-width:100%}
+ .settingsButtonRow {display:flex;align-items:center;flex-wrap:wrap;gap:8px;white-space:nowrap}
+ .settingsButtonRow button {flex:none;margin:0;width:auto;min-width:0}
+ @media(max-width:540px){
+  .settingsButtonRow button {padding-inline:7px;font-size:12px}
+ }
+ :is(.prefCard,.settingsGroup,.settingsMaintenance,.settingsAdvanced) {
+  display:grid;gap:var(--pref-gap);align-content:start;grid-template-columns:minmax(0,1fr);
+  background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius);padding:var(--pref-pad);
+  color:var(--ink);margin:0;box-shadow:none;min-width:0;max-width:100%;box-sizing:border-box;
+ }
+ details:not([open]) {display:block}
+ :is(h3,.prefCard h2) {margin:0;font-size:17px;line-height:24px;color:var(--ink);font-weight:650}
+ .prefToolbar,.settingsSaveBar {display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:0;margin:0;background:none;border:none;position:static}
+ .prefToolbar>label {flex:1 1 220px}
+ .prefToolbar>label input {width:100%}
+ .settingsSaveBar {flex-direction:row;align-items:center;border-top:1px solid var(--edge);padding-top:16px;justify-content:flex-end}
+ .settingsSaveBar p {flex:1 1 auto}
+ .settingsRow,.settingsRowControl,.settingsRowInfo {display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:0;margin:0;align-content:start}
+ .settingsRowControl {justify-items:start}
+ :is(label,.settingsRowInfo h4,.settingsRowInfo label) {font:600 14px/1.45 var(--title);margin:0;color:var(--ink);text-transform:none;letter-spacing:normal}
+ :is(input:not([type=checkbox],[type=radio]),select,textarea) {
+  font:400 14px/20px var(--title);background:var(--surface);color:var(--ink);border:1px solid var(--edge);
+  border-radius:8px;padding:9px 12px;min-height:40px;height:auto;margin:0;box-shadow:none;box-sizing:border-box;
+  width:min(100%,34rem);max-width:100%;min-width:0;
+ }
+ input:is([type=checkbox],[type=radio]) {accent-color:var(--accent);width:16px;height:16px;margin:0;padding:0;min-height:0}
+ input[type=number]{width:min(100%,12rem)}
+ textarea{width:100%;min-height:96px}
+ button:not(.serviceHealthButton,[data-health-filter],.accessUserLink,.accessRemove,.accessProjectChip) {
+  background:var(--soft);color:var(--ink);border:1px solid transparent;border-radius:8px;min-height:38px;
+  font:600 14px/20px var(--title);padding:8px 14px;margin:0;width:auto;justify-self:start;box-shadow:none;white-space:normal;
+ }
+ button:is(.primary,.setupPrimary){background:var(--accent);color:var(--on)}
+ button.danger {color:var(--danger);border-color:currentColor}
+ button:disabled {opacity:.58;cursor:not-allowed}
+ button:enabled:hover {filter:brightness(.96)}
+ :is(.prefCard,.settingsGroup,.settingsAdvanced)>:is(button,a) {justify-self:start}
+ :is(.accessTableWrap,.prefTable) {overflow:auto;max-width:100%}
+ :is(.accessUserTable,.prefTable table) {width:100%;table-layout:auto;border-collapse:collapse}
+ :is(.accessUserTable,.prefTable table) :is(th,td) {text-align:left;padding:12px 10px;font-size:14px;line-height:20px;border-bottom:1px solid var(--edge);white-space:normal;overflow-wrap:normal}
+ :is(.accessUserTable,.prefTable table) th {background:var(--soft);font-weight:600;color:var(--sub);white-space:nowrap;letter-spacing:normal;text-transform:none}
+ .accessViewTabs {margin:0;gap:8px}
+ .accessViewTabs button[aria-pressed=true] {background:var(--tint);color:var(--accent)}
+ .prefCard>section,.prefCard #users {border:0;background:none;padding:0;margin:0}
+ .prefCard>section:not([hidden]) {display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+ dialog.wpDrawer {position:fixed;inset:0 0 0 auto;margin:0;width:min(560px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;overflow:auto;overscroll-behavior:contain;background:var(--surface);color:var(--ink);padding:var(--pref-pad);border-radius:0}
+ dialog.wpDrawer label {display:grid;gap:6px}
+ dialog.wpDrawer :is(input:not([type=checkbox],[type=radio]),select) {width:100%}
+ .drawerClose {float:right}
+ dialog.leavePrompt {width:min(380px,90vw);padding:20px;border:1px solid var(--edge);background:var(--surface);color:var(--ink);border-radius:var(--radius)}
+ dialog.leavePrompt form {display:flex;gap:8px;flex-wrap:wrap}
+ dialog.leavePrompt::backdrop {background:#12203366}
+ :focus-visible, input[type=time]:focus-within {outline:3px solid var(--accent);outline-offset:2px;scroll-margin-block:16px}
+}
+@media(max-width:1150px){
+ #body #appSettingsControls .prefHeader {flex-direction:column;gap:8px}
+ #body #appSettingsControls .prefActions {min-width:0}
+}
+
+#body #appSettingsControls {
+ :is(.settingsCardGrid,.settingsCardStack,.profileDefaultsSection,[data-tool-setup]>fieldset) {display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:0;margin:0;border:0;background:none}
+ .prefHeader .prefActions {min-width:0;flex-shrink:1}
+ .prefHeader .prefToolbar {justify-content:flex-end}
+ .prefToolbar p:empty {display:none}
+ .prefToolbar select,.prefToolbar input[type=search] {width:auto;flex:1 1 170px}
+ .settingsSaveBar p {flex:1 1 200px}
+ .settingsSaveBar {flex-direction:row}
+ .settingsSaveBar button {flex:none;max-width:100%}
+ .prefCard details[open]>summary {margin-bottom:12px}
+ .prefCard .settingsRow {margin:16px 0}
+ .prefCard> .settingsRow {margin:0}
+ .settingsFields {border:0;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+ .settingsFields label {display:grid;gap:6px}
+ .executionProfilePanel {background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius);padding:var(--pref-pad);margin:0}
+ .profileChoice:has(:checked) {background:var(--tint);box-shadow:inset 0 0 0 2px var(--accent)}
+ .profileChoice {min-width:0;gap:8px;padding:12px;align-content:start}
+ .profileExplanation {padding:0;border:none;background:none}
+ .profileExplanation dl {margin:0}
+ .settingsGroup+.settingsGroup {margin-top:0}
+ .settingsAdvanced summary,summary {cursor:pointer}
+ .prefTable table {min-width:580px}
+ .prefTable {overflow:auto}
+}
+@media(max-width:650px){
+ #body #appSettingsControls .profileChoices {grid-template-columns:minmax(0,1fr)}
+ #body #appSettingsControls .prefHeader .prefToolbar {justify-content:flex-start}
+ #body #appSettingsControls .settingsSaveBar p {flex-basis:100%}
+}
+
+#body #appSettingsControls .prefCard {container-type:inline-size}
+@container (max-width:680px){
+ #body #appSettingsControls :is(#user-list,.prefTable) {
+  table,tbody,tr {display:block;min-width:0;width:100%}
+  th:not(.accessSelectCell) {position:absolute;clip-path:inset(100%);width:1px;height:1px;padding:0}
+  .accessSelectCell {width:auto;text-align:left}
+  th.accessSelectCell::before {content:"Select all eligible users";margin-right:12px}
+  tr {padding-block:8px}
+  td {display:block;overflow-wrap:anywhere;white-space:normal;padding:6px 0;border:0}
+  td[data-label]::before {display:inline-block;min-width:34%;content:attr(data-label);font-weight:600;color:var(--sub);margin-right:8px}
+  td small {display:block}
+  tbody tr+tr {border-top:1px solid var(--edge)}
+  .accessUserLink {white-space:normal;overflow-wrap:anywhere}
+ }
+}
+#body #appSettingsControls .prefColumn .settingsTopActions {
+ display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:start;
+ gap:8px;margin:0;padding:0 0 14px;border:0;position:static;
+}
+#body #appSettingsControls .settingsTopActions > .primary {grid-column:3;grid-row:1;white-space:nowrap;margin:0;justify-self:end}
+#body #appSettingsControls .settingsTopActions > :is(p,h3) {grid-column:1;margin:0;text-align:left}
+#body #appSettingsControls .settingsTopActions > p:empty {display:none}
+#body #appSettingsControls .settingsTopActions > button:not(.primary) {grid-row:1;grid-column:2;margin:0}
+#body #appSettingsControls .settingsTopActions > button:first-child:not(.primary) {grid-column:1;justify-self:start}
+@media(max-width:720px){
+ #body #appSettingsControls .prefColumn .settingsTopActions {grid-template-columns:minmax(0,1fr) auto}
+ #body #appSettingsControls .settingsTopActions > .primary {grid-column:2}
+ #body #appSettingsControls .settingsTopActions > button:not(.primary) {grid-row:auto;grid-column:1;justify-self:start}
+ #body #appSettingsControls .settingsTopActions > button:first-child:not(.primary) {grid-row:2;grid-column:1/-1}
+}
+#body #appSettingsControls #settings-users {container-type:inline-size}
+#body #appSettingsControls .workspaceDetails .settingsTopActions {grid-column:1/-1;align-items:center;border-bottom:1px solid var(--edge)}
+#body #appSettingsControls .workspaceDetails #workspaceTitle {width:100%}
+@media(max-width:720px){
+ #body #appSettingsControls .workspaceDetails .settingsTopActions > #discardGeneral {grid-row:2;grid-column:1}
+}
+#body #appSettingsControls .userDirectoryTools {display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--edge);padding-bottom:10px}
+#body #appSettingsControls .userDirectoryTools .accessViewTabs {border:0;padding:0;flex:none}
+#body #appSettingsControls .userDirectoryTools .accessViewTabs button {border:0;border-radius:6px;background:transparent;color:var(--sub);outline-offset:2px}
+#body #appSettingsControls .userDirectoryTools .accessViewTabs button[aria-pressed=true] {background:var(--tint);color:var(--accent)}
+#body #appSettingsControls .userDirectoryTools button:focus:not(:focus-visible) {outline:none;box-shadow:none}
+#body #appSettingsControls .userDirectoryTools button:focus-visible {outline:2px solid var(--accent)}
+#body #appSettingsControls .userDirectoryTools :is(#user-search,#activity-user) {width:min(100%,22rem);min-width:0;margin:0}
+#body #appSettingsControls .userDirectoryTools [hidden] {display:none}
+@container (max-width:560px){
+ #body #appSettingsControls .userDirectoryTools {flex-direction:column;align-items:stretch}
+ #body #appSettingsControls .userDirectoryTools :is(#user-search,#activity-user) {width:100%}
+}
+#body #appSettingsControls .userAccessHeading {display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px}
+#body #appSettingsControls .userAccessHeading h3 {margin-inline-end:auto}
+#body #appSettingsControls .workspaceDetails .settingsTopActions {border-radius:0}
+
+#body #appSettingsControls #appSettingsSaveStatus.saveConfirmed {
+ position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;margin:0;padding:0
+}
+#body #appSettingsControls:has(#appSettingsSaveStatus.saveConfirmed) .settingsTopActions button.primary {
+ position:relative;color:transparent;background:#12674e
+}
+#body #appSettingsControls:has(#appSettingsSaveStatus.saveConfirmed) .settingsTopActions button.primary::after {
+ content:"Saved";position:absolute;inset:0;display:grid;place-items:center;color:white
+}
+@container (min-width:560px){
+ #body #appSettingsControls .workspaceDetails .settingsRow {
+  grid-template-columns:minmax(0,1fr) min(46%,32rem);
+  align-items:center;column-gap:24px;
+ }
+}
+
+#body #appSettingsControls #addCredential {margin-inline-start:auto}
+#body #appSettingsControls :is(#settings-services,#settings-knowledge) {container-type:inline-size}
+#body #appSettingsControls .modelSettings .settingsTopActions {align-items:start;border-bottom:1px solid var(--edge);border-radius:0}
+#body #appSettingsControls .modelSettings .modelSections {display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+#body #appSettingsControls .modelSections>section {display:grid;align-content:start;min-width:0;gap:10px;background:none;border:none;box-shadow:none;margin:0;padding:0}
+#body #appSettingsControls .modelSections>section+section {border-top:1px solid var(--edge);padding-top:14px}
+#body #appSettingsControls .modelSections h3 {color:var(--accent);font-size:16px}
+#body #appSettingsControls .modelSections :is(input,select,progress) {width:100%;min-width:0}
+#body #appSettingsControls .modelSections .settingsDetail[open] {display:grid;gap:14px}
+#body #appSettingsControls .modelLinks {display:flex;flex-wrap:wrap;justify-content:flex-end;gap:16px;border-top:1px solid var(--edge);padding-top:16px}
+#body #appSettingsControls :is(.modelSections,#folderRagSettings) .settingsRowInfo {gap:2px}
+#body #appSettingsControls :is(.modelSections,#folderRagSettings) .settingsRowControl {justify-items:end;gap:6px}
+#body #appSettingsControls :is(.modelSections,#folderRagSettings) .settingsRowControl button {justify-self:end}
+#body #appSettingsControls :is(.modelSections,#folderRagSettings) .settingsRowControl :is(a,p) {margin:0;text-align:right}
+#body #appSettingsControls :is(.modelSections,#folderRagSettings) .settingsRowControl :is(progress,[role=status]) {grid-column:1/-1}
+@container (min-width:620px){
+ #body #appSettingsControls :is(.modelSections,#folderRagSettings) .settingsRow {grid-template-columns:minmax(0,1fr) 46%;align-items:center;column-gap:24px}
+ #body #appSettingsControls .modelSections .settingsRowControl:has(#localModelTag) {grid-template-columns:minmax(0,1fr) auto;align-items:center}
+}
+
+
+#body #appSettingsControls #modelInventory {
+ width:min(600px,100vw);padding:0;overflow:hidden;border:0;
+ box-shadow:-12px 0 42px #10264b24;
+}
+#body #modelInventory[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#body #modelInventory::backdrop {background:rgba(16,30,52,.38)}
+#body #modelInventory :is(header,footer,.inventoryHeading,.inventoryItem) {display:flex;align-items:center;justify-content:space-between;gap:12px}
+#body #modelInventory header,#body #modelInventory footer {padding:18px 24px;background:var(--surface);margin:0;border:0}
+#body #modelInventory header {border-bottom:1px solid var(--edge)}
+#body #modelInventory h2 {font:650 20px/1.3 var(--title);margin:0}
+#body #modelInventory footer {border-top:1px solid var(--edge);color:var(--sub);font-size:13px;line-height:1.5}
+#body #modelInventory button {flex-shrink:0}
+#body #modelInventory .inventoryBody {padding:22px 24px;overflow:auto;overscroll-behavior:contain}
+#body #modelInventory .inventoryBody section {display:grid;gap:15px;min-width:0}
+#body #modelInventory .inventoryBody section+section {margin-top:24px;padding-top:22px;border-top:1px solid var(--edge)}
+#body #modelInventory :is(p,small) {font-size:14px;line-height:1.5;color:var(--sub);margin:0;overflow-wrap:anywhere}
+#body #modelInventory #reuseStatus:not(:empty) {padding:10px 14px;background:var(--tint);border-radius:8px;color:var(--ink)}
+#body #modelInventory #inventoryResults {display:grid;gap:10px}
+#body #modelInventory #inventoryResults :is(h4,ul) {margin:0}
+#body #modelInventory #inventoryResults :is(details,.inventoryItem) {border:1px solid var(--edge);border-radius:10px;padding:14px;min-width:0;overflow-wrap:anywhere}
+#body #modelInventory #inventoryResults summary {font-size:14px;cursor:pointer;color:var(--ink)}
+#body #modelInventory summary span {float:right;padding:1px 9px;background:var(--soft);border-radius:12px}
+#body #modelInventory #inventoryResults details p {margin:10px 0}
+#body #modelInventory #inventoryResults ul {list-style:none;padding:0}
+#body #modelInventory #inventoryResults li {border-top:1px solid var(--edge);padding:9px 0;font:13px/1.5 monospace}
+#body #modelInventory small {display:block;font-weight:400}
+@media(max-width:480px){
+ #body #modelInventory :is(header,footer,.inventoryBody) {padding:16px}
+ #body #modelInventory .inventoryHeading {flex-wrap:wrap}
+}
+
+#body #appSettingsControls #folderRagSettings .settingsRowControl input:not([type=checkbox]) {width:100%}
+#body #appSettingsControls #folderRagSettings .settingsSwitch {display:flex;align-items:center;gap:8px}
+#body #appSettingsControls #folderRagSettings .settingsGroup {gap:12px}
+#body #appSettingsControls #folderRagSettings .rebuildRow {border-top:1px solid var(--edge);padding-top:14px}
+#body #appSettingsControls #folderRagSettings .muted {margin:0}
+
+.retrySections .compressionTools {display:flex;gap:5px;flex-wrap:wrap;align-items:center;padding:3px 0 6px}
+.retrySections .compressionTools button {font-size:12px;padding:4px 7px;margin:0;min-width:0}
+.retrySections .retryBudget .compressionTools button:last-child {background:var(--blue);color:white}
+.retrySections .compressionForm {display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding:10px;font-size:13px}
+.retrySections .compressionForm :is(select,textarea,pre) {width:100%;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+.retrySections .compressionForm input[type=checkbox] {width:18px;height:18px}
+.retrySections .compressionForm label {display:block}
+.retryReader .compressionForm div {padding:0;border:0;margin:0}
+.retryReader .compressionForm label {margin:0;line-height:1.4}
+.retryReader .compressionForm textarea {min-height:68px;height:auto}
+.retryReader .compressionForm p {font-size:13px;line-height:1.4}
+.retryReader .compressionForm button {margin:4px}
+@media(max-width:650px){
+ .modelRetryDialog:has(.compressionTools) .retryPanes>div {height:clamp(205px,calc(94dvh - 540px),480px)}
+}
+
+/* Retry section browser */
+dialog .retrySections .retryPanes{grid-template-columns:34% minmax(0,1fr);height:clamp(319px,calc(94dvh - 443px),660px)}
+.retrySections .retryTree{padding:0 6px}
+.retrySections .retryTree .retryLine{padding:5px 6px;min-height:33px;border-top:0;border-bottom:1px solid var(--line);border-radius:5px}
+.retryLine:has([aria-current=true]){background:var(--pale);box-shadow:inset 3px 0 var(--blue)}
+dialog .retrySections .retryJump{display:flex;align-items:center;gap:8px;justify-content:space-between;font-size:13px;font-weight:550}
+.retryJump span{flex:1}
+.retryJump small{max-width:38%}
+.retrySections .retryBar strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.retrySections .retryBar button{flex:none}
+.retrySections :is(.sectionPath,.sectionActions,.sectionPager,.summaryFooter){display:flex;align-items:center;gap:4px;padding:5px 10px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:0}
+.retrySections .sectionPager{justify-content:space-between;border-top:1px solid var(--line);border-bottom:0}
+.retrySections .sectionPath button{max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.retrySections button:disabled{color:var(--muted);opacity:.7;cursor:default}
+.retrySections .sectionActions:empty{display:none}
+.retrySections .sectionActions .compressionTools{padding:0}
+.retrySections .retryReader .reading{background:transparent}
+.retrySections .reading section{padding:10px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;margin:0;background:transparent}
+.retrySections .reading section small{color:var(--muted);margin-left:10px}
+dialog .retrySections button.openField{padding:0;font-size:14px}
+dialog .retrySections .reading p{font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+dialog .retrySections .retryBudget{background:transparent;border:1px solid var(--line);padding:10px 14px;margin-bottom:10px}
+.retrySections .retryBudget .compressionTools{justify-content:flex-end;padding:6px 0 0}
+.retryBudget .compressionTools>span{margin-right:auto;font-size:13px}
+dialog .retrySections .retryBudget .compressionTools>button{padding:7px 12px;border-radius:7px;border:1px solid var(--line)}
+dialog .retrySections .retryBudget .compressionTools>button:last-child,dialog .retrySections .summaryFooter button:last-child,dialog .retrySections .summaryResults>button:first-child{background:var(--blue);color:white;padding:9px 16px;border-radius:7px}
+.retryBudget>small{color:var(--muted);display:block;margin-top:3px}
+dialog:has(.compressionForm) :is(.retryPanes>div:first-child,.retryTabs,.retryHint,.retryPanes .retryBar,.sectionActions,.retryBudget .compressionTools,.retryBudget>small,footer){display:none!important}
+dialog .retrySections:has(.compressionForm) .retryPanes{grid-template-columns:100%;height:clamp(360px,calc(94dvh - 310px),700px)}
+.retrySections .retryPanes:has(.compressionForm)>div+div{border:0;height:100%}
+.retrySections .retryReader:has(.compressionForm){padding:0 16px}
+dialog .retryReader .compressionForm{padding:16px 0 0;margin:auto;max-width:760px;border:0;gap:12px}
+.compressionForm h3{margin:0;font-size:18px}
+.compressionForm .summarySettings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.summarySettings :is(details,label:has(textarea)){grid-column:1/-1}
+.summarySettings small{display:block;color:var(--muted)}
+dialog .retrySections .compressionForm textarea{font:14px/1.5 system-ui;border:1px solid var(--line);padding:9px 12px;border-radius:7px;min-height:68px;resize:vertical}
+.compressionForm summary{cursor:pointer;color:var(--blue);font-size:13px}
+.retrySections .compressionForm .summaryFooter{justify-content:flex-end;position:sticky;bottom:0;background:var(--surface,#fff);border-top:1px solid var(--line);border-bottom:0;padding:10px 0}
+.retrySections .summaryResults>div{border-top:1px solid var(--line);padding:14px 0}
+.retrySections .summaryResults>button:first-child{position:sticky;top:4px}
+@media(max-width:740px){
+ dialog .retrySections .retryPanes{grid-template-columns:100%;height:clamp(315px,calc(94dvh - 450px),580px)}
+ dialog .retrySections .retryPanes>div{height:100%}
+ dialog .retrySections .retryBudget{position:static;padding:8px}
+ dialog .retrySections .retryBudget .compressionTools>button{font-size:12px;padding:7px}
+ .compressionForm .summarySettings{grid-template-columns:100%}
+ .retrySections .sectionPath button{max-width:88px}
+ .retrySections .sectionActions .compressionTools{gap:0}
+}
+
+.retrySections .retryReader>.sectionPager{position:sticky;bottom:0;background:var(--surface,#fff);padding:6px;z-index:1}
+.retrySections .retryReader:has(>.sectionPager){padding-bottom:0}
+.retrySections .sectionPath{flex-wrap:nowrap;overflow:hidden}
+.retrySections .sectionPath>button:first-child{flex:none}
+.retrySections .sectionPager button{font-size:12px}
+.retrySections .sectionPager,.retrySections .sectionActions,.retrySections .sectionPath,.retrySections .retryBar{flex-shrink:0}
+.retrySections .retryReader .reading section{display:block;min-height:0}
+.retrySections .retryReader .reading section p{font-size:14px}
+.retrySections .sectionPager small{font-variant-numeric:tabular-nums;color:var(--muted)}
+
+@media(max-width:740px){
+ .modelRetryDialog:has(.compressionTools) .retrySections .retryPanes>div{height:100%}
+ .modelRetryDialog .retrySections .retryPanes:not(:has(.compressionForm)){height:clamp(266px,calc(94dvh - 500px),500px)}
+ .modelRetryDialog .retryPanes>div:first-child .retryBar,.modelRetryDialog .retrySections .retryHint{display:none}
+ .modelRetryDialog .retrySections .retryTree .retryLine{min-height:31px;padding-block:2px}
+ .modelRetryDialog .retrySections .sectionPager{padding-block:3px}
+ .modelRetryDialog .retrySections .sectionPath{padding-block:2px}
+}
+
+/* Stage retry continuation */
+.modelRetryDialog label:has(> input[name=resumeStage]) {
+ display:flex; align-items:center; justify-content:flex-start; gap:8px;
+ width:fit-content; max-width:100%; min-height:36px; margin:8px 0; cursor:pointer;
+}
+.modelRetryDialog input[type=checkbox][name=resumeStage] {
+ flex:none; width:17px; height:17px; min-height:0; margin:0; padding:0; cursor:pointer;
+}
+ 
+/* Storage cleanup */
+#body #appSettingsControls #settings-cleanup [data-storage] {
+ [hidden] {display:none!important}
+ .storageHeading {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+ [data-scope] {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+ [data-scope] button {display:grid;grid-template-rows:24px 1fr auto;justify-items:start;gap:5px;width:100%;height:100%;text-align:left;
+  padding:15px 12px;border:1px solid var(--edge);background:var(--surface);overflow-wrap:anywhere}
+ [data-scope] svg {height:21px;width:21px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+ [data-scope] button:hover {border-color:var(--accent)}
+ button[aria-pressed=true],[data-scope] button[aria-pressed=true] {border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+ small {display:block;font:400 13px/1.45 var(--title);color:var(--ink);opacity:.78}
+ [data-scope] small {font-variant-numeric:tabular-nums}
+ [data-empty],[data-status]:not(:empty) {padding:20px;background:var(--soft);border-radius:8px;overflow-wrap:anywhere}
+ [data-inventory] {display:grid;grid-template-columns:minmax(0,1fr);gap:14px;border-top:1px solid var(--edge);padding-top:20px}
+ [data-notice] {background:var(--soft);padding:11px 14px;border-radius:8px;color:var(--ink)}
+ [data-tools] {gap:8px;scroll-margin-top:64px}
+ [data-tools] input {flex:1 1 190px}
+ [data-tools] select {width:auto;flex:0 1 auto}
+ [data-items] {width:100%;table-layout:fixed;border-collapse:collapse;font:400 14px/1.45 var(--title);color:var(--ink)}
+ th,td {padding:12px;text-align:left;overflow-wrap:anywhere;vertical-align:top;border-bottom:1px solid var(--edge)}
+ th {font-size:13px;background:var(--soft)}
+ th:last-child,td:last-child {width:8rem;text-align:right;font-variant-numeric:tabular-nums}
+ label {display:flex;align-items:center;gap:10px;overflow-wrap:anywhere}
+ input[type=checkbox] {flex:none}
+ td small {margin-top:5px}
+ td:has(input) small {margin-left:26px}
+ tr:has(:enabled) label {cursor:pointer}
+ tr:has(:checked) {background:var(--soft)}
+ td span {display:inline-block;font-size:12px;font-weight:600;background:var(--soft);padding:3px 8px;border-radius:6px}
+ td .storageEligible {color:var(--accent)}
+ [data-range],[data-selection] {margin-right:auto;font-size:14px}
+ [data-actions] {position:sticky;bottom:0;background:var(--surface);padding:14px 0;border-top:1px solid var(--edge);z-index:2}
+ [data-scope] button[data-selected=true] span::after {content:' ✓';color:var(--accent)}
+ [data-distribution]>div:first-child {display:flex;gap:3px;height:7px;overflow:hidden;border-radius:4px}
+ [data-distribution]>div+div {display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;margin-top:8px}
+ [data-distribution] span::before {content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--swatch);margin-right:6px}
+ @container (max-width: 900px) {
+  [data-scope] button {padding:12px 8px}
+  [data-scope] small {font-size:12px}
+ }
+ @container (max-width: 689px) {
+  [data-scope] {grid-template-columns:repeat(2,minmax(0,1fr))}
+  [data-scope] button {display:flex;flex-direction:column;align-items:start}
+  [data-scope] button:last-child {grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}
+  [data-scope] svg {display:none}
+  .storageHeading .prefToolbar {gap:6px}
+  .storageHeading .prefToolbar button {padding:8px;font-size:13px}
+ }
+ @container (max-width: 580px) {
+  [data-tools] input {flex-basis:100%}
+  [data-tools] select {flex:1 1 110px}
+  thead {position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
+  tbody tr {display:grid;grid-template-columns:minmax(0,1fr) auto;padding:12px 0;gap:6px;border-bottom:1px solid var(--edge)}
+  td,td:last-child {display:block;padding:0;width:auto;border:none}
+  td:nth-child(2) {grid-area:2/1/3/3;font-size:13px}
+ }
+}
+#body #appSettingsControls #settings-cleanup #retentionDrawer {
+ position:fixed;inset:0 0 0 auto;margin:0;padding:0;border:0;border-radius:0;
+ width:min(580px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;
+ background:var(--surface);color:var(--ink);overflow:auto;overscroll-behavior:contain;
+ box-shadow:-8px 0 32px rgb(15 32 56 / 14%);
+}
+#retentionDrawer:not([open]) {display:none}
+#retentionDrawer::backdrop {background:rgb(15 32 56 / 38%)}
+#body #appSettingsControls #settings-cleanup #retentionDrawer [data-retention] {
+ height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:0;padding:0;border:none;border-radius:0;
+ [hidden] {display:none!important}
+ .retentionTop {padding:18px 26px 0;border-bottom:1px solid var(--edge)}
+ header {display:flex;align-items:center;gap:4px;padding:0 0 12px}
+ h3 {margin-right:auto;font-size:21px}
+ header button {display:grid;place-items:center;width:34px;height:34px;min-height:0;padding:0;background:transparent}
+ header button:hover {background:var(--soft)}
+ svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .retentionTabs {display:flex;gap:24px}
+ .retentionTabs button {border-radius:0;background:none;color:var(--ink);padding:10px 0;border:0;border-bottom:3px solid transparent}
+ .retentionTabs button[aria-pressed=true] {border-bottom-color:var(--accent);color:var(--accent)}
+ .retentionBody {padding:20px 26px;overflow:auto;overscroll-behavior:contain}
+ .policyIntro,.policySave {display:flex;align-items:center;justify-content:space-between;gap:12px}
+ .policyIntro {margin-bottom:6px}
+ .policyIntro button {padding:4px 0;min-height:30px;font-size:13px;color:var(--accent);background:none}
+ .retentionLimits {margin:18px 0 0;padding:0;min-width:0;border:0;display:block}
+ .policyRow {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 24px;padding:17px 0;border-top:1px solid var(--edge)}
+ .policyRow:last-child {border-bottom:1px solid var(--edge)}
+ .policyRow button {display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:0;background:none;min-width:0}
+ .policyIcon {display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--accent);border-radius:10px;width:38px;height:38px;flex:none}
+ [data-service="1"] .policyIcon {color:#7650ad;background:#f2ecfc}
+ [data-service="2"] .policyIcon {color:#08796f;background:#e1f6f1}
+ [data-service="3"] .policyIcon {color:#1168a6;background:#e2f3ff}
+ .policyText {display:grid;gap:3px}
+ .policyText small {font-size:13px;font-weight:400;opacity:.72}
+ .policyArrow {width:15px;margin-left:auto;flex:none}
+ [aria-expanded=true] .policyArrow {transform:rotate(180deg)}
+ .policyRow p {grid-column:1/-1;background:var(--soft);border-radius:8px;padding:10px 12px}
+ .policySave p {display:flex;align-items:center;gap:8px;max-width:280px}
+ .policySave svg {flex:none;color:#b87412}
+ .policySave button {flex:none}
+ h4 {margin:0;color:var(--ink);font:650 16px/1.4 var(--title)}
+ label {display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:500}
+ .limitValue {display:flex;align-items:center;flex-shrink:0;font:400 13px/1.4 var(--title);border:1px solid var(--edge);border-radius:7px}
+ .limitValue span {text-align:center;width:48px;color:var(--ink);border-left:1px solid var(--edge)}
+ .limitValue input[type=number] {text-align:right;width:89px;min-height:34px;height:34px;border:none;padding:5px 8px;font-variant-numeric:tabular-nums}
+ .limitValue:focus-within {border-color:var(--accent);box-shadow:0 0 0 2px var(--soft)}
+ .limitValue input:focus {outline:none!important;box-shadow:none}
+ p {font-size:13px;line-height:1.5;margin:0}
+ [data-view=results] p {padding:14px 0;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}
+ [data-view=rollback] {display:grid;gap:16px;overflow-wrap:anywhere}
+ footer {padding:16px 26px;border-top:1px solid var(--edge);display:grid;gap:10px;background:var(--surface)}
+ footer .prefToolbar {justify-content:space-between;gap:8px}
+ footer p {color:var(--ink)}
+ [data-result]:not(:empty) {font-size:14px;overflow-wrap:anywhere}
+ @container (max-width: 460px) {
+  .retentionTop {padding:12px 16px 0}
+  footer,.retentionBody {padding:14px 16px}
+  .retentionTabs {gap:16px}
+  h3 {font-size:18px}
+  footer button {padding:6px 8px;font-size:13px}
+  .limitValue input[type=number] {width:74px}
+  .limitValue span {width:40px}
+  .policySave {align-items:stretch;flex-direction:column}
+  .policySave p {max-width:none}
+  .policySave button {width:100%}
+  .policyRow {column-gap:8px;padding:14px 0}
+  .policyRow button {gap:7px}
+  .policyIcon {height:30px;width:30px}
+  .policyText strong {font-size:13px}
+  .policyIntro button {font-size:12px}
+  .policyIntro h4 {font-size:14px}
+ }
+}
+
+/* Feature settings */
+#body .projectSettingsPage {display:grid;grid-template-columns:202px minmax(0,1fr);gap:16px 24px;align-items:start;align-content:start;max-width:1184px;margin-inline:auto}
+#body .projectSettingsPage [hidden]{display:none!important}
+#body .projectSettingsPage .projectSettingsHeader {grid-column:1/-1;background:transparent;padding:0;margin:0;min-height:40px}
+#body .projectSettingsPage .featureMeta strong{font-size:17px;color:var(--ink)}
+#body .projectSettingsPage #featureSettingsError{grid-column:1/-1}
+#body .projectSettingsPage .subtabs {display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:0;border:0;margin:0}
+#body .projectSettingsPage .subtabs button {text-align:left;padding:11px 14px;border:0;border-radius:8px;justify-content:start}
+#body .projectSettingsPage .subtabs button.active {background:#e5eeff;color:#184dbd;font-weight:650}
+#body .projectSettingsPage #project-settings-button-outline,#body .projectSettingsPage #project-settings-button-integrations+button {margin-top:0}
+#body .projectSettingsPage #project-settings-button-execution {margin-bottom:14px}
+#body .projectSettingsPage>section[id^=project-settings-]{background:var(--surface);padding:24px;border:1px solid var(--edge);border-radius:12px;min-width:0}
+#body .projectSettingsPage :is(.opSettings,#project-settings-credentials,#project-settings-apikeys)>section {box-shadow:none;border:0;padding:0;margin:0}
+#body .projectSettingsPage .opSettings {display:grid;gap:18px}
+#body .projectSettingsPage .opSettings h3 {margin:0;font-size:21px}
+#body .projectSettingsPage .opCurrent{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--edge)}
+#body .projectSettingsPage .opCurrent strong+span{background:#e3f6ee;color:#12654f;padding:4px 10px;border-radius:16px;font-size:12px}
+#body .projectSettingsPage .opSettings fieldset {display:grid;gap:10px;min-width:0}
+#body .projectSettingsPage .opChoice{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid var(--edge);border-radius:8px;margin:0}
+#body .projectSettingsPage .opChoice:has(:checked){background:#f1f6ff;border-color:#759bed;color:#164eae}
+#body .projectSettingsPage [data-op=editor] button {width:fit-content;justify-self:start}
+#body .projectSettingsPage .opSettings :is(div,p):empty{display:none}
+@media(max-width:850px){
+ #body .projectSettingsPage {grid-template-columns:minmax(0,1fr)}
+ #body .projectSettingsPage .subtabs {flex-direction:row;flex-wrap:wrap}
+ #body .projectSettingsPage .subtabs button {margin:0!important;padding:8px 10px}
+ #body .projectSettingsPage>section[id^=project-settings-]{padding:14px}
+}
+
+#body .projectSettingsPage .opActions {display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+
+#body .projectSettingsPage .agentGroups{gap:10px}
+#body .projectSettingsPage details.agentGroup{border:1px solid var(--edge);border-radius:8px;overflow:hidden}
+#body .projectSettingsPage .agentGroup summary{cursor:pointer;padding:15px;font-weight:600}
+#body .projectSettingsPage .agentGroup summary span{float:right;color:var(--muted);font-size:13px;font-weight:400}
+#body .projectSettingsPage .agentGroup[open] summary{background:#f1f6ff}
+
+
+
+#body .projectSettingsPage .agentModelsTitle {display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+#body .projectSettingsPage .agentModelsHeader {display:block}
+#body .projectSettingsPage .agentModelsTitle h2,#body .projectSettingsPage #refreshModels {margin:0}
+#body .projectSettingsPage #refreshModels {width:auto;flex:none}
+#body .projectIntegrations [data-project-keys]:not(:empty) {margin-top:20px;min-width:0;overflow:auto}
+@media(max-width:480px){
+ #body .projectSettingsPage .agentModelsTitle h2{font-size:17px}
+ #body .projectSettingsPage #refreshModels{padding:8px;font-size:12px}
+}

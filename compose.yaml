@@ -1,4 +1,4 @@
-name: auto-pm-beta
+name: auto-pm
 services:
   postgres:
     build:

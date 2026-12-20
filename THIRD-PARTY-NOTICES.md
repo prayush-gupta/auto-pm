@@ -1,4 +1,4 @@
-# Third-party notices for Auto-PM v1.0.0-beta.1
+# Third-party notices for Auto-PM v1.0.0
 
 This release distributes source and build instructions. Docker images, Python wheels, npm packages, hosted services and model weights are obtained separately. Their respective owners retain their rights. The Auto-PM licence grants no rights over those components. Auto-RAG is first-party code.
 

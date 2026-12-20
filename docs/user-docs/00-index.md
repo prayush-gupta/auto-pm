@@ -1,6 +1,6 @@
 # Auto-PM field guide
 
-Open [the complete HTML manual](portal.html) in a browser. The service map and search work offline.
+Open [the complete HTML manual](https://prayush-gupta.github.io/auto-pm/) in a browser. The service map and search work offline.
 
 The [procedure collection](procedures.md) and [workflow encyclopedia](workflows.md) are also included in the HTML edition.
 

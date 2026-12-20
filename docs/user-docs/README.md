@@ -1,10 +1,12 @@
 # Auto-PM product documentation
 
+**[Read the interactive manual online](https://prayush-gupta.github.io/auto-pm/)**
+
 **[Download the interactive manual](portal.html?raw=1)** and open the saved HTML file in a browser. If GitHub shows the source, choose **Download raw file**. The diagrams, search and demonstrations work offline. The manual never connects to your Projects.
 
 ## Where to start
 
-The [beta licence](../../LICENSE) permits free personal non-commercial use and internal business evaluation. For any commercial use of Auto-PM or Auto-RAG, [contact the owner at prayushg12@gmail.com](mailto:prayushg12@gmail.com) first to arrange a paid licence.
+The [licence](../../LICENSE) permits free personal non-commercial use and internal business evaluation. For any commercial use of Auto-PM or Auto-RAG, [contact the owner at prayushg12@gmail.com](mailto:prayushg12@gmail.com) first to arrange a paid licence.
 
 Before choosing services, [check third-party licences, pricing and responsibilities](third-party-services.md).
 

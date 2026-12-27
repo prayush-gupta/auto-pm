@@ -756,6 +756,7 @@
    const now=new Date().toISOString();
    const title=['Review requirements','Check dependencies','Validate acceptance criteria'][Math.floor(step/3)];
    const previous=active;
+   const activeBeforeStart=active;
    active={activity_id:'demo-'+step,revision:String(step+1),status:'active',title,
     activity_label:story.title,summary:title,preview:step?previous.preview:words.slice(0,cursor).join(''),
     content_kind:'markdown',story_id:story.id,agent_id:'Runner',started_at:now,updated_at:now,metrics:{}};
@@ -772,6 +773,13 @@
    if(output)output.scrollTop=scroll;
    feed.scrollTop=auto&&!step?0:feedTop;
    if(auto)automaticTop=feed.scrollTop;
+   if(!activeBeforeStart && output && new URLSearchParams(location.search).get('focus')==='story'){
+    const preview=output;
+    requestAnimationFrame(()=>{
+     if(preview.isConnected && preview.getBoundingClientRect().top>innerHeight*0.6)
+      preview.scrollIntoView({block:'center',behavior:'instant'});
+    });
+   }
    if(!step)streamWord();
    step++;
   }

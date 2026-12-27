@@ -1,0 +1,48 @@
+<p id="notice" role="status" aria-live="polite">Loading user access…</p>
+<div class="prefCard" hidden id="administration">
+<div class="userAccessHeading">
+ <h3>User access</h3>
+ <button id="refresh-activity">Refresh</button>
+ <button id="create-user" class="primary">Add user</button>
+</div>
+<div class="userDirectoryTools">
+ <nav class="accessViewTabs" aria-label="User access views"><button data-section="users">Users</button><button data-section="activity">Activity log</button></nav>
+ <input id="user-search" type="search" aria-label="Search users by login, role or project" placeholder="Search by login, role or project">
+ <select id="activity-user" aria-label="Filter activity by user" hidden><option value="">All users</option></select>
+</div>
+<section id="users">
+ <div id="bulk-controls" class="accessBulk" hidden><strong id="selection-count" aria-live="polite"></strong><label>Bulk operation<select id="bulk-action"><option value="suspended">Suspend users</option><option value="active">Activate users</option><option value="sessions">Revoke sessions</option></select></label><button id="bulk-apply">Apply to selected</button><button id="bulk-clear">Clear selection</button></div>
+ <div id="user-list" class="accessTableWrap"></div>
+</section>
+<section id="activity" hidden><div id="access-activity" class="accessTableWrap"></div><button id="activity-more" hidden>Load older activity</button></section>
+</div>
+<dialog id="user-drawer" class="wpDrawer accessDrawer" aria-labelledby="user-drawer-title">
+ <header class="accessDrawerHeader"><div><p class="muted" id="user-drawer-caption">User access</p><h2 id="user-drawer-title">User details</h2></div><button id="close-user-drawer" type="button" aria-label="Close user panel">✕</button></header>
+ <p id="drawer-notice" role="status" aria-live="polite"></p>
+ <div id="create-user-content" hidden><p>Create a user with a login and password. Assign project access after creation.</p><form id="invite"><label>User ID<input name="login" required minlength="2" maxlength="80" autocomplete="off" autofocus></label><label>Password<input name="password" type="password" minlength="12" maxlength="1024" autocomplete="new-password" required></label><label>Name<input name="name" autocomplete="name"></label><label>Email (optional, for connected accounts)<input name="email" type="email" autocomplete="email"></label><button class="primary">Create user</button></form></div>
+ <div id="edit-user-content" hidden>
+  <div id="user-summary" class="accessSummary"></div>
+  <nav class="accessDrawerTabs" aria-label="User details"><button data-user-tab="access">Access</button><button data-user-tab="account">Account</button><button data-user-tab="history">Activity</button></nav>
+  <div data-user-panel="access">
+   <p id="self-access-note" class="accessHelp" hidden>You’re viewing your own account. Role changes require another authorized administrator; your current access is shown below.</p>
+   <section class="accessOverview"><h3>Platform access</h3><div id="application-assignments"></div><div id="workspace-assignments"></div></section>
+   <section><div class="accessSectionHeading"><h3>Project access</h3><span id="project-access-count" class="accessCount"></span></div><p class="accessHelp">These memberships also enable the report builder for each project.</p><div id="user-assignments"></div></section>
+   <section class="accessAddSection"><details id="add-project-access"><summary>Give access to a project</summary>
+    <form id="grant" class="accessGrantForm">
+     <label>Find a project<input id="project-search" type="search" placeholder="Search by project name" autocomplete="off"></label>
+     <div class="accessProjectPicker"><div class="accessPickerHeading"><span id="project-selection-count" aria-live="polite">No projects selected</span><button type="button" id="clear-project-selection">Clear selection</button></div><div id="selected-projects" class="accessSelectedProjects"></div><div id="project-options" class="accessProjectOptions" role="group" aria-label="Select projects"></div></div>
+     <label>Access level<select name="role" id="project-role"><option value="viewer">Viewer</option><option value="contributor" selected>Editor</option><option value="approver">Reviewer</option><option value="project_manager">Project manager</option><option value="auditor">Auditor</option></select></label>
+     <p id="project-role-description" class="accessRoleDescription"></p>
+     <details class="accessAdvanced"><summary>Extra permissions for this role</summary><p class="accessHelp">Optional permissions for specific work. Leave this empty for standard access.</p><label>Permission<select name="capability" id="project-capability"><option value="">Standard access only</option></select></label></details>
+     <button id="grant-project-access" class="primary">Add Editor access</button>
+    </form>
+   </details></section>
+   <details class="accessAdvanced" id="advanced-access"><summary>Advanced settings</summary><p class="accessHelp">Use these when someone needs a specialist responsibility or an application-wide role.</p>
+    <section><h3>Specialist responsibility</h3><p class="accessHelp">Applies to the projects selected above. Each preset adds a role and its required permissions.</p><form id="preset"><label>Responsibility<select name="preset"><option value="business_analyst">Business Analyst</option><option value="developer">Developer</option><option value="qa_engineer">QA Engineer</option><option value="documentation_specialist">Documentation Specialist</option><option value="product_owner">Product Owner</option><option value="project_manager">Project Manager</option></select></label><button>Apply responsibility</button></form></section>
+    <section><h3>Application-wide role</h3><p class="accessHelp">Administrator manages platform settings and users. Project report access still requires a project membership.</p><form id="platform-role"><label>Role<select name="role"><option value="administrator">Administrator</option><option value="auditor">Auditor</option></select></label><label>Extra permission<select name="capability"><option value="">Standard role only</option><option value="workflows.manage">Manage workflows</option></select></label><button>Assign application role</button></form></section>
+   </details>
+  </div><div data-user-panel="account" hidden><section><h3>Password</h3><p class="muted">Resetting the password also revokes existing sessions.</p><form id="reset-password"><label>New password<input name="password" type="password" minlength="12" maxlength="1024" autocomplete="new-password" required></label><button>Reset password</button></form></section>
+  <section><h3>Account status</h3><form id="lifecycle"><label>Status<select name="status"><option value="suspended">Suspended</option><option value="active">Active</option></select></label><button>Update status</button></form><form id="revoke-sessions"><button>Revoke sessions and executions</button></form></section>
+  </div><div data-user-panel="history" hidden><div class="accessActivityHeading"><h3>Activity</h3><button id="user-activity-refresh">Refresh</button></div><div id="user-history"></div><button id="user-history-more" hidden>Load older activity</button></div>
+ </div>
+</dialog>

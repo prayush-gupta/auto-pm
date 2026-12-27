@@ -1,0 +1,39 @@
+.auditReview{font:15px/1.5 system-ui,sans-serif;color:var(--text,#193144);padding:22px;border:1px solid #abc3cf;border-radius:14px;overflow-wrap:anywhere}
+.auditReview nav,.auditReview .auditTools,.auditReview .auditStats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:end}
+.auditReview h3{font-size:26px;letter-spacing:-.6px;margin:18px 0 0}
+.auditReview h4{font-size:20px;text-transform:capitalize;margin:8px 0}
+.auditReview small{letter-spacing:1px;font-weight:650;text-transform:uppercase}
+.auditReview :is(button,select,input){display:inline-block;color:inherit;font:inherit;background:transparent;border:1px solid #a8bdcb;border-radius:7px;padding:7px 12px;width:auto;max-width:100%;margin:3px}
+.auditReview button,.auditReview summary{cursor:pointer}
+.auditReview button[aria-pressed=true],.auditReview article>button:first-of-type,.auditReview form button{background:#105951;color:white;border-color:#105951}
+.auditReview .auditStats div{flex:1 1 100px;display:grid;background:#31837d12;padding:14px;border-radius:9px}
+.auditReview strong{font-size:22px}
+.auditReview .auditStats span,.auditReview .auditTools{font-size:13px}
+.auditReview article,.auditReview details{padding:14px 0;border-top:1px solid #bacece;margin-top:15px}
+.auditReview article{border-left:4px solid #c48032;padding:14px 18px}
+.auditReview label{display:grid}
+.auditReview pre{white-space:pre-wrap;overflow:auto;max-height:340px}
+.auditReview [role=alert],.auditReview .auditNotice{color:#b25828}
+
+.auditReview{background:white;padding:clamp(16px,3vw,36px);min-width:0}
+.auditReview .auditBar,.auditReview .auditOptions,.reconDecision form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;align-items:end}
+.auditReview .auditBar{margin:24px 0 16px}
+.auditReview .auditOptions,.reconDecision form{margin-top:16px}
+.auditReview .auditBar label,.auditReview .auditOptions label,.reconDecision label{display:grid;gap:6px;min-width:0;font-size:14px;font-weight:600}
+.auditReview .auditOptions label[hidden]{display:none}
+.auditReview .auditOptions label:has([type=checkbox]){display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-end;min-height:44px}
+.auditReview .auditOptions input[type=checkbox]{width:17px;height:17px;accent-color:#105951}
+.auditReview .auditBar :is(button,select),.auditReview .auditOptions input:not([type=checkbox]),.reconDecision :is(input,textarea,select){width:100%;min-width:0;box-sizing:border-box;margin:0;min-height:44px;font:inherit;border-radius:8px}
+.auditReview .auditBar button{font-weight:650}
+.auditReview summary,.reconHistory summary{font-weight:600;cursor:pointer}
+.auditReview button:disabled,.reconDecision button:disabled{opacity:.55;cursor:default}
+.reconDecision{background:#f2f7f7;border-radius:10px;padding:18px;margin:16px 0;overflow-wrap:anywhere}
+.reconDecision form>div,.reconDecision [role=alert]{grid-column:1/-1}
+.reconDecision [role=alert]:empty{display:none}
+.auditReview .reconDecision button[value=reject]{background:white;color:#863e28;border-color:#dbc0b7}
+.reconHistory{margin-top:18px}
+#planningAdvanced .auditReview .auditBar select,#planningAdvanced .reconDecision :is(select,input){margin:0}
+#planningAdvanced .auditReview .auditBar label,#planningAdvanced .reconDecision label{max-width:none}
+.reconDecision form{align-items:start}
+.auditReview .auditStats:empty{display:none}
+.auditReview .auditBar button{margin:0}

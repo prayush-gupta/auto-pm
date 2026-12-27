@@ -2,7 +2,7 @@
 
 Auto-PM helps teams take an idea through research, requirements, planning, delivery and review. Use your own services or install supported tools locally.
 
-**[Open the interactive manual](https://prayush-gupta.github.io/auto-pm/)** | [Download Auto-PM v1.0.0](https://github.com/prayush-gupta/auto-pm/releases/download/v1.0.0/Auto-PM-v1.0.0.zip)
+**[Try the live demo](https://prayush-gupta.github.io/auto-pm/demo/)** | **[Open the interactive manual](https://prayush-gupta.github.io/auto-pm/)** | [Download Auto-PM v1.0.0](https://github.com/prayush-gupta/auto-pm/releases/download/v1.0.0/Auto-PM-v1.0.0.zip)
 
 ## Install Auto-PM
 

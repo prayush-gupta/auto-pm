@@ -1,0 +1,62 @@
+.intelligence{max-width:1100px}.intelligenceControls{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin:20px 0}.intelligenceControls label{display:flex;flex-direction:column;gap:6px}.intelligenceControls select,.intelligenceControls input{max-width:250px}.intelligenceControls select[multiple]{min-width:220px;min-height:90px}.intelligence textarea{width:100%;min-height:100px;margin:8px 0 12px}.intelligenceResult{padding:20px 0;border-bottom:1px solid var(--border,#d8dde5)}.intelligenceResult h3{margin:6px 0}.intelligenceResult p{overflow-wrap:anywhere}.intelligenceAnswer{white-space:pre-wrap;line-height:1.7;font-size:1.05rem}#knowledgeFollowUps{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}@media(max-width:650px){.intelligenceControls{display:grid;grid-template-columns:1fr 1fr}.intelligenceControls select,.intelligenceControls input{max-width:100%;min-width:0}.intelligenceControls select[multiple]{min-width:0}}
+
+.intelligence textarea{box-sizing:border-box}.intelligenceControls label{min-width:0}.intelligenceResult a{overflow-wrap:anywhere}@media(max-width:420px){.intelligenceControls{grid-template-columns:1fr}.intelligenceControls select,.intelligenceControls input{width:100%;box-sizing:border-box}}
+
+.enterpriseTranscript{overflow:auto;flex:1;min-height:0;padding:0 8px;display:flex;flex-direction:column;gap:20px}.enterpriseTurn{max-width:900px;width:100%;box-sizing:border-box;align-self:center;overflow-wrap:anywhere}.enterpriseTurn h3{font-size:14px;margin:0 0 6px;color:#405b80}.enterpriseTurn details{margin-top:12px}.enterpriseTurn summary{cursor:pointer;color:#405b80}.enterpriseChat>p{margin:0 8px;font-size:13px}.enterpriseSettingsPanel{position:fixed;inset:0 0 0 auto;margin:0;width:min(420px,100%);height:100dvh;max-width:100%;max-height:100%;box-sizing:border-box;overflow:auto;padding:22px;border:0;border-left:1px solid #d2dce9;background:#fff;color:#24344d}.enterpriseSettingsPanel::backdrop{background:#1c2c4655}.enterpriseSettingsPanel h2{margin:0}.enterpriseSettingsPanel fieldset{border:0;padding:0;margin:24px 0}.enterpriseSettingsPanel label{display:flex;align-items:center;gap:8px;margin:12px 0}.enterpriseSettingsPanel input[type=checkbox]{width:auto}.enterpriseSettingsPanel p{line-height:1.6}
+
+/* Keep drawer controls and project names readable independently of global form rules. */
+dialog.enterpriseSettingsPanel{width:min(480px,100vw);padding:0;overflow:hidden;font-size:14px;line-height:1.5;box-shadow:-12px 0 40px #203d6818}
+dialog.enterpriseSettingsPanel[open]{display:flex;flex-direction:column;gap:0}
+.enterpriseDrawerHeader{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:24px;border-bottom:1px solid #e0e6ef;flex-shrink:0}
+.enterpriseDrawerHeader h2{font-size:20px;line-height:1.3;letter-spacing:-.3px}
+.enterpriseDrawerHeader p{margin:8px 0 0;color:#53667f;font-size:14px}
+.enterpriseDrawerHeader button{flex:0 0 36px;height:36px;padding:0}
+.enterpriseDrawerBody{flex:1;min-height:0;overflow:auto;padding:24px}
+.enterpriseScopeHeading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.enterpriseScopeHeading h3{font-size:16px;margin:0}
+#enterpriseProjectCount{color:#53667f;font-size:13px}
+.enterpriseSettingsPanel .enterpriseSearchLabel{display:block;margin:0 0 6px;font-size:13px;color:#53667f}
+.enterpriseSettingsPanel input[type=search]{width:100%;margin:0;padding:11px 12px;min-height:44px;background:#fff}
+.enterpriseScopeActions{display:flex;gap:12px;margin:14px 0 20px}
+.enterpriseScopeActions button{font-size:13px;min-height:36px}
+.enterpriseSettingsPanel .enterpriseProjectList{padding:0;margin:0;min-width:0;border:0}
+.enterpriseProjectList legend{padding:0;margin-bottom:10px}
+.enterpriseSettingsPanel .enterpriseProjectOption{display:flex;align-items:flex-start;gap:12px;margin:0 0 8px;padding:14px;border:1px solid #dce4ee;border-radius:10px;font-size:14px;font-weight:500;line-height:1.5;cursor:pointer;background:#fff}
+.enterpriseSettingsPanel .enterpriseProjectOption:has(:checked){background:#f0f5ff;border-color:#b0c6ea}
+.enterpriseSettingsPanel .enterpriseProjectOption:hover{border-color:#365fa8}
+.enterpriseSettingsPanel .enterpriseProjectOption[hidden]{display:none}
+.enterpriseSettingsPanel .enterpriseProjectOption input{appearance:auto;flex:0 0 18px;width:18px;height:18px;margin:2px 0 0;padding:0;accent-color:#365fa8}
+.enterpriseProjectOption span{min-width:0;overflow-wrap:anywhere}
+.enterpriseDrawerFooter{flex-shrink:0;border-top:1px solid #e0e6ef;padding:18px 24px 24px;background:#fff}
+.enterpriseDrawerFooter p{margin:0 0 14px;font-size:13px;color:#53667f}
+.enterpriseDrawerFooter button{width:100%;min-height:44px}
+.enterpriseSettingsPanel button:focus-visible,.enterpriseProjectOption:focus-within{outline:2px solid #365fa8;outline-offset:3px}
+@media(max-width:480px){.enterpriseDrawerHeader,.enterpriseDrawerBody{padding:20px}.enterpriseDrawerFooter{padding:16px 20px}}
+
+.enterpriseHistoryDialog{width:min(680px,calc(100vw - 32px));max-height:80dvh;padding:24px;border:1px solid #d2dce9;border-radius:14px;color:#24344d}.enterpriseHistoryDialog::backdrop{background:#1c2c4655}.enterpriseHistoryList{display:grid;gap:10px;margin-top:20px}.enterpriseHistoryList .enterpriseHistoryEntry{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:16px;background:#f4f7fc;border:1px solid #dce4ee;overflow-wrap:anywhere}.enterpriseHistoryEntry span{font-size:12px;font-weight:400;color:#53667f}
+
+/* Reuse project chat layout and message styles with an enterprise blue accent. */
+.enterpriseChat{--enterprise-accent:#365fa8;--enterprise-soft:#edf3ff;--enterprise-border:#c6d5ed}
+.enterpriseChat .chatActions button{color:var(--enterprise-accent)}
+.enterpriseChat .chatBar{border-color:var(--enterprise-border);box-shadow:0 3px 12px #203d6809}
+.enterpriseChat .composeRow button.sendChat{background:var(--enterprise-accent);color:white}
+.enterpriseChat #transcript{gap:8px}
+.enterpriseChat .msg.human{background:var(--enterprise-accent);color:#fff}
+.enterpriseChat .msg:not(.human){background:#eef2f8}
+.enterpriseChat .msg .chatMarkdown{white-space:normal}
+.enterpriseChat .msg details{white-space:normal;margin-top:10px;font-size:12px}
+.enterpriseChat .msg .intelligenceResult{padding:12px 0}
+.enterpriseChat .msg .intelligenceResult:last-child{border-bottom:0}
+.enterpriseChat :is(a,summary){color:var(--enterprise-accent)}
+.enterpriseChat :is(input,textarea):focus{outline-color:#c7d8f8;border-color:var(--enterprise-accent)}
+.enterpriseChat button.primary{background:var(--enterprise-accent);color:#fff}
+.enterpriseChat .enterpriseHistoryEntry{display:block;padding:14px 0;background:transparent;border:0;border-bottom:1px solid #e0e6ef;border-radius:0}
+.enterpriseChat .enterpriseHistoryEntry .historyHeading{padding-right:0}
+.enterpriseChat .enterpriseHistoryEntry small{display:block;color:#53667f;font-size:12px;margin:4px 0 12px}
+.enterpriseChat .enterpriseHistoryEntry button{background:var(--enterprise-soft);color:var(--enterprise-accent);font-size:13px}
+.enterpriseChat .enterpriseHistoryEntry [role=status]{color:#a53c37;margin:8px 0 0;font-size:13px}
+body:has(.enterpriseChat) .rail a[href="#enterprise-search"]{background:#edf3ff;color:#365fa8}
+
+.projectSearchSettings{margin-top:24px}.projectSearchSettings>p{font-size:14px;line-height:1.6;color:#52676c}.projectSearchSettings>button{margin:4px 0 22px}.projectSearchSettings>label{line-height:1.6}.projectSearchSettings dl{font-size:13px;line-height:1.6}.projectSearchSettings dt{color:#52676c;margin-top:12px}.projectSearchSettings dd{margin:2px 0 0}.projectSearchSettings [data-message]{font-size:13px;line-height:1.6}
+
+.projectChatSources{max-width:86%;font-size:13px;margin-bottom:12px}.projectChatSources article{padding:12px 0;border-bottom:1px solid #dce5e0}.projectChatSources p{line-height:1.6;overflow-wrap:anywhere}

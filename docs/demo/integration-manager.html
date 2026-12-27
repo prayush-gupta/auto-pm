@@ -1,0 +1,40 @@
+<button type="button" id="globalGuided" class="primary" hidden>Guided Setup</button>
+<dialog id="guidedDialog" aria-labelledby="guidedTitle">
+<header class="serviceHead"><h2 id="guidedTitle"></h2><button type="button" id="closeGuided">Close</button></header>
+<div id="serviceSetup"></div>
+</dialog>
+<div class="serviceGrid">
+<nav class="prefCard" aria-label="Integration services">
+
+<div id="serviceList"></div>
+
+</nav>
+<div class="serviceBody">
+<header class="serviceIntro serviceHead"><h3 id="serviceName"></h3><div class="connectionActions"><button id="aboutService" type="button">Details</button><button type="button" id="savedConnections">Connections</button><button type="button" id="serviceGuided" class="primary" hidden>Guided Setup</button></div></header>
+<dialog id="connectionDrawer" class="wpDrawer" aria-labelledby="infoTitle">
+<header class="serviceHead"><h3 id="infoTitle"></h3><button type="button" id="closeInfo">Close</button></header>
+<div id="infoBody"></div>
+<section id="savedPanel"><p id="scopeNote"></p><ul id="connections"></ul>
+<details id="unavailable" hidden>
+<summary>Unavailable providers</summary><p>These adapters are missing from this installation. Choose an installed provider to continue.</p>
+<ul id="missing"></ul>
+</details>
+
+</section></dialog>
+<section class="prefCard" id="connectionPanel">
+<p id="integrationFeedback" role="status" aria-live="polite"></p>
+<form id="form" hidden>
+<header class="serviceHead"><h3 id="form-title">Connection settings</h3>
+<div class="connectionActions"><button type="button" id="cancelConnection">Discard</button>
+<button type="button" id="testDraft">Test connection</button>
+<button class="primary" type="submit" disabled>Save Changes</button></div></header>
+<label for="provider">Service provider<select id="provider" required></select></label>
+<div id="fields"></div>
+<label id="nameRow" for="label">Connection name<input id="label" maxlength="120" placeholder="Use provider name"></label>
+<p role="status" id="connectionFeedback"></p></form>
+</section>
+<div id="runtimeServices"></div>
+<section class="prefCard" id="executor-settings"></section>
+<section class="prefCard" id="research-settings"></section>
+
+</div></div>

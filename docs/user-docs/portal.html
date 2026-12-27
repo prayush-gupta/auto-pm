@@ -187,6 +187,25 @@ tr:last-child td{border-bottom:0}
 
 .mobile-bar{display:none;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--border);align-items:center;justify-content:space-between}
 
+
+.demo-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap;line-height:1.25}
+.c-btn.primary.demo-link{background:#ffb72b;border-color:#ed9900;color:#10182b;font-weight:750;box-shadow:0 3px 10px #d9770633}
+.c-btn.primary.demo-link:hover{background:#ffca55}
+@media(min-width:1025px){
+  .mobile-bar{display:flex;position:fixed;top:18px;right:24px;z-index:40;background:transparent;padding:0;border:0}
+  .mobile-bar .demo-link{padding:10px 20px;font-size:15px}
+  .mobile-bar>:not(.demo-link){display:none}
+}
+@media(max-width:1024px){
+  .mobile-bar{gap:8px}
+  .mobile-bar .demo-link{padding:6px 10px}
+  #menu-toggle{margin-left:auto}
+}
+@media(max-width:390px){
+  .mobile-bar{padding-inline:8px;gap:5px}
+  .mobile-bar .brand-id{font-size:13px;gap:5px}
+  .mobile-bar .demo-link,#menu-toggle{font-size:12px;padding-inline:6px}
+}
 @media(max-width:1024px){
   .app{grid-template-columns:1fr}
   .mobile-bar{display:flex;position:sticky;top:0;z-index:40}
@@ -354,6 +373,7 @@ h2,h3{break-after:avoid}
 <div class="mobile-bar">
   <div class="brand-id"><span class="logo">A</span><span>Auto-PM Guide</span></div>
   <button class="theme-btn" id="menu-toggle" type="button">Menu ☰</button>
+  <a class="c-btn primary demo-link" href="../demo/">Try the Demo</a>
 </div>
 
 <div class="app">

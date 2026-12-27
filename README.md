@@ -4,6 +4,12 @@ Auto-PM helps teams take an idea through research, requirements, planning, deliv
 
 **[Try the live demo](https://prayush-gupta.github.io/auto-pm/demo/)** | **[Open the interactive manual](https://prayush-gupta.github.io/auto-pm/)** | [Download Auto-PM v1.0.0](https://github.com/prayush-gupta/auto-pm/releases/download/v1.0.0/Auto-PM-v1.0.0.zip)
 
+![Auto-PM tool and workflow map](docs/preview.png)
+
+**Try the library renewal example.** Start with one eligible loan and allow one seven-day extension. Record a due date, test a second extension and confirm that fines remain unchanged. The [practice guide](docs/user-docs/practice.md) walks through review and handover. Use a practice destination for connected writes.
+
+[Explore the other projects](https://prayush-gupta.github.io/)
+
 ## Install Auto-PM
 
 See the [release notices](THIRD-PARTY-NOTICES.md) for software retrieved by the installer.
